@@ -183,7 +183,10 @@ const KIND = {
   caper:'room', porch:'room', farewell:'road', flowers2:'day',
   chase:'storm', rockfall:'storm', storm:'storm', tension:'storm', diary:'diary',
 };
-const KIND_OWN = { };   // mood beds that should keep their own picture instead of inheriting
+const KIND_OWN = { };
+// light comic beds keep the picture before them (a joke on a meadow stays on the meadow); only as an episode's first bed do they get their own
+const INHERIT = { caper:1 };
+const SC_START = {};   // mood beds that should keep their own picture instead of inheriting
 const TOD = { docu:'dawn', dawn:'dawn', summit:'dawn', heroic:'dawn', roadnight:'night', ghat:'night', lore:'dusk', legend:'dusk', rajula:'dusk',
               dorje:'dusk', pandavlila:'dusk', bells:'day', petition:'day', temple:'dusk', kedar:'dawn', farewell:'day', drive:'day',
               roadday:'day', airport:'day', bahi:'dusk' };
@@ -433,8 +436,9 @@ function drawScene(c, sc, t, cam) {
 // resolve every bed to a picture: mood beds inherit the picture before them
 (function () {
   let prev = { kind: 'night', tod: 'night', bed: 'night' };
+  const first = window.EP.scenes[0]; if (first && INHERIT[first.bed]) SC_START[first.bed] = first;
   for (const s of window.EP.scenes) {
-    if (MOOD[s.bed] && !KIND_OWN[s.bed]) { s.kind = prev.kind; s.tod = prev.tod; s.mood = MOOD[s.bed]; s.base = prev.base || prev.bed; }
+    if ((MOOD[s.bed] || INHERIT[s.bed]) && !KIND_OWN[s.bed] && SC_START[s.bed] !== s) { s.kind = prev.kind; s.tod = prev.tod; s.mood = MOOD[s.bed] || ''; s.base = prev.base || prev.bed; }
     else { s.kind = KIND[s.bed] || 'night'; s.tod = TOD[s.bed] || (s.kind === 'day' ? 'day' : 'night'); s.mood = MOOD[s.bed] || ''; prev = s; }
   }
 })();
