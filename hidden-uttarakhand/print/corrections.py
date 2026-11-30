@@ -5,6 +5,10 @@
 D = '&#8212;'
 
 FIXES = [
+    # The trip happens in October 2024 (the author's choice); the copyright, his award and the sources keep their real dates
+    ('<p>In October 2026, I went to Uttarakhand', '<p>In October 2024, I went to Uttarakhand', 1),
+    ('<span>Ahmedabad, 2026</span>', '<span>Ahmedabad, 2024</span>', 1),
+
     # Parth's degrees: BCA, PGDCA, MCA, and a PhD in progress
     ('I am a professor. I have two degrees.', 'I am a professor. I have three degrees and half a PhD.', 2),
     ('My PhD viva, twice, once in the bathroom.', 'My PhD entrance interview, twice, once in the bathroom.', 1),
