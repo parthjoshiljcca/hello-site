@@ -1,5 +1,6 @@
 // Builds the full-wrap paperback cover (back + spine + front) for Notion Press as a print-ready PDF:
-// the front art, a black spine and a black back cover with the epigraph and About the Author.
+// the front art, a black spine and the back cover (a dark sky over the sunset landscape, with the blurb, the
+// book's promise and About the Author).
 // Sizes follow Notion Press's 5x8 cover template: 0.139 in bleed all round, text kept in the safe
 // zone 0.5 in inside the trim, and the barcode and MRP box at the foot of the back left clear. Spine
 // width depends on page count and paper: Notion Press's template gives 0.563 in for 248 pages of
@@ -35,24 +36,29 @@ const page = `<!doctype html><html><head><meta charset="utf-8"><style>
   html, body { width: ${W}in; height: ${H}in; background: #000; }
   .panel { position: absolute; top: 0; height: ${H}in; overflow: hidden; }
   /* back: black; text in the template's safe zone, 0.5 in inside the trim */
-  .back { left: 0; width: ${BLEED + TRIM_W}in; background: radial-gradient(ellipse 85% 42% at 50% 30%, #15110a 0%, #000 100%); color: #e8dcc2; }
+  .back { left: 0; width: ${BLEED + TRIM_W}in; color: #f1ede4;
+          background: radial-gradient(ellipse 90% 40% at 50% 12%, rgba(40,70,78,.35), transparent 70%), linear-gradient(#00151b 0%, #04191f 45%, #102a30 72%, #18302f 100%); }
+  /* the sunset landscape along the foot of the back, fading up into the sky */
+  .back .land { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; display: block;
+                -webkit-mask-image: linear-gradient(transparent 0%, #000 26%); mask-image: linear-gradient(transparent 0%, #000 26%); }
   .back .safe { position: absolute; left: ${BLEED + .5}in; right: .5in; top: ${BLEED + .5}in; bottom: ${BLEED + 1.5}in; }
-  .back .hook { font: italic 15pt/1.2 Alegreya; text-align: center; color: #efc970; margin-top: 0; }
+  .back .hook { font: italic 17pt/1.2 Alegreya; text-align: center; color: #f2c25a; margin-top: 0; text-shadow: 0 1pt 6pt rgba(0,0,0,.6); }
   .back .blurb { margin-top: .15in; padding: 0 .07in; }
-  .back .blurb p { font: 9.3pt/1.42 Alegreya; text-align: justify; hyphens: auto; margin-bottom: .5em; color: #e6dcc4; }
-  .back .blurb p.turn { font-style: italic; color: #f0d79c; text-align: center; }
-  .back .blurb b { font-weight: 400; font-style: italic; color: #f3cf7a; }
+  .back .blurb p { font: 9.3pt/1.42 Alegreya; text-align: justify; hyphens: auto; margin-bottom: .5em; color: #f1ede4; }
+  .back .blurb p.turn { font-style: italic; color: #f2c25a; text-align: center; }
+  .back .blurb b { font-weight: 400; font-style: italic; color: #f2c25a; }
   .rule { display: flex; align-items: center; justify-content: center; gap: .1in; margin: .14in 0 .1in; }
-  .rule span { display: block; width: 1.05in; border-top: .7pt solid #8a6a2e; }
-  .back .promise { text-align: center; font: 7.6pt/1.75 'Alegreya SC'; letter-spacing: .06em; color: #cdb37a; }
-  .back .promise em { font-style: normal; color: #f0cf86; }
-  .back .bio span { font-style: normal; color: #e2c27a; }
-  .back .bio { margin-top: .14in; text-align: center; font: italic 8.4pt/1.45 Alegreya; color: #bfb194; padding: 0 .1in; }
+  .rule span { display: block; width: 1.05in; border-top: .7pt solid #c9973a; }
+  .back .promise { text-align: center; font: 8.2pt/1.75 'Alegreya SC'; letter-spacing: .06em; color: #f2c25a; }
+  .back .promise em { font-style: normal; color: #f2c25a; }
+  .back .bio span { font-style: italic; color: #e9e4da; }
+  .back .bio { margin-top: .16in; text-align: center; font: italic 8.4pt/1.45 Alegreya; color: #e9e4da; padding: 0 .1in; }
   .back img.author { display: block; width: 1.95in; margin: .03in auto 0; }
   /* Notion Press's upload check reserves the lower right of the back for the barcode (seen on its
      preview at about 1.9 in from the left bleed edge and 6.3 in from the top): kept empty, flat black */
-  .back .barcode { position: absolute; left: ${ZONE.x}in; top: ${ZONE.y}in; right: 0; bottom: 0; background: #000; }
-  .back .tag { position: absolute; left: ${BLEED + .5}in; bottom: ${BLEED + .32}in; font: 7pt Cinzel; letter-spacing: .16em; color: #9c8a63; text-transform: uppercase; line-height: 1.7; }
+  .back .barcode { position: absolute; left: ${ZONE.x}in; top: ${ZONE.y}in; right: 0; bottom: 0; }   /* no text here; the landscape shows through */
+  .back .tag { position: absolute; left: ${BLEED + .5}in; bottom: ${BLEED + .32}in; font: 7.4pt Cinzel; letter-spacing: .22em; color: #f1ede4; text-transform: uppercase; line-height: 1.75;
+               border-left: 1.3pt solid #e0a537; padding-left: .13in; }
   /* spine */
   .spine { left: ${BLEED + TRIM_W}in; width: ${SPINE}in; background: #000; }
   .spine .txt { position: absolute; left: 50%; top: 50%; width: ${TRIM_H - .9}in; transform: translate(-50%, -50%) rotate(90deg);
@@ -64,7 +70,7 @@ const page = `<!doctype html><html><head><meta charset="utf-8"><style>
   .front { left: ${BLEED + TRIM_W + SPINE}in; width: ${TRIM_W + BLEED}in; }
   .front img { width: 100%; height: 100%; object-fit: cover; object-position: 0 50%; display: block; }
 </style></head><body>
-  <div class="panel back"><div class="safe">
+  <div class="panel back"><img class="land" src="cover/back-landscape.jpg"><div class="safe">
     <div class="hook">If the forest calls your name —<br>don’t answer.</div>
     <div class="blurb">
       <p>In October 2026, Professor Parth went to Uttarakhand to <i>relax</i>. He took two friends, one driver, three sweaters, and a notebook for the legends he heard.</p>
@@ -94,7 +100,7 @@ const page = `<!doctype html><html><head><meta charset="utf-8"><style>
   await p.evaluate(() => document.fonts.ready);
   const hits = await p.evaluate(({ x, y }) => {
     const px = 96, out = [];
-    for (const el of document.querySelectorAll('.back *:not(.barcode)')) {
+    for (const el of document.querySelectorAll('.back *:not(.barcode):not(.land)')) {
       if (el.children.length) continue;
       const r = el.getBoundingClientRect();
       if (r.width && r.right / px > x && r.bottom / px > y) out.push(`${el.className || el.tagName} ends at ${(r.right / px).toFixed(2)}, ${(r.bottom / px).toFixed(2)} in`);

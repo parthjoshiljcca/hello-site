@@ -9,24 +9,29 @@
   html, body { width: 10.832in; height: 8.278in; background: #000; }
   .panel { position: absolute; top: 0; height: 8.278in; overflow: hidden; }
   /* back: black; text in the template's safe zone, 0.5 in inside the trim */
-  .back { left: 0; width: 5.139in; background: radial-gradient(ellipse 85% 42% at 50% 30%, #15110a 0%, #000 100%); color: #e8dcc2; }
+  .back { left: 0; width: 5.139in; color: #f1ede4;
+          background: radial-gradient(ellipse 90% 40% at 50% 12%, rgba(40,70,78,.35), transparent 70%), linear-gradient(#00151b 0%, #04191f 45%, #102a30 72%, #18302f 100%); }
+  /* the sunset landscape along the foot of the back, fading up into the sky */
+  .back .land { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; display: block;
+                -webkit-mask-image: linear-gradient(transparent 0%, #000 26%); mask-image: linear-gradient(transparent 0%, #000 26%); }
   .back .safe { position: absolute; left: 0.639in; right: .5in; top: 0.639in; bottom: 1.639in; }
-  .back .hook { font: italic 15pt/1.2 Alegreya; text-align: center; color: #efc970; margin-top: 0; }
+  .back .hook { font: italic 17pt/1.2 Alegreya; text-align: center; color: #f2c25a; margin-top: 0; text-shadow: 0 1pt 6pt rgba(0,0,0,.6); }
   .back .blurb { margin-top: .15in; padding: 0 .07in; }
-  .back .blurb p { font: 9.3pt/1.42 Alegreya; text-align: justify; hyphens: auto; margin-bottom: .5em; color: #e6dcc4; }
-  .back .blurb p.turn { font-style: italic; color: #f0d79c; text-align: center; }
-  .back .blurb b { font-weight: 400; font-style: italic; color: #f3cf7a; }
+  .back .blurb p { font: 9.3pt/1.42 Alegreya; text-align: justify; hyphens: auto; margin-bottom: .5em; color: #f1ede4; }
+  .back .blurb p.turn { font-style: italic; color: #f2c25a; text-align: center; }
+  .back .blurb b { font-weight: 400; font-style: italic; color: #f2c25a; }
   .rule { display: flex; align-items: center; justify-content: center; gap: .1in; margin: .14in 0 .1in; }
-  .rule span { display: block; width: 1.05in; border-top: .7pt solid #8a6a2e; }
-  .back .promise { text-align: center; font: 7.6pt/1.75 'Alegreya SC'; letter-spacing: .06em; color: #cdb37a; }
-  .back .promise em { font-style: normal; color: #f0cf86; }
-  .back .bio span { font-style: normal; color: #e2c27a; }
-  .back .bio { margin-top: .14in; text-align: center; font: italic 8.4pt/1.45 Alegreya; color: #bfb194; padding: 0 .1in; }
+  .rule span { display: block; width: 1.05in; border-top: .7pt solid #c9973a; }
+  .back .promise { text-align: center; font: 8.2pt/1.75 'Alegreya SC'; letter-spacing: .06em; color: #f2c25a; }
+  .back .promise em { font-style: normal; color: #f2c25a; }
+  .back .bio span { font-style: italic; color: #e9e4da; }
+  .back .bio { margin-top: .16in; text-align: center; font: italic 8.4pt/1.45 Alegreya; color: #e9e4da; padding: 0 .1in; }
   .back img.author { display: block; width: 1.95in; margin: .03in auto 0; }
   /* Notion Press's upload check reserves the lower right of the back for the barcode (seen on its
      preview at about 1.9 in from the left bleed edge and 6.3 in from the top): kept empty, flat black */
-  .back .barcode { position: absolute; left: 1.85in; top: 6.1in; right: 0; bottom: 0; background: #000; }
-  .back .tag { position: absolute; left: 0.639in; bottom: 0.459in; font: 7pt Cinzel; letter-spacing: .16em; color: #9c8a63; text-transform: uppercase; line-height: 1.7; }
+  .back .barcode { position: absolute; left: 1.85in; top: 6.1in; right: 0; bottom: 0; }   /* no text here; the landscape shows through */
+  .back .tag { position: absolute; left: 0.639in; bottom: 0.459in; font: 7.4pt Cinzel; letter-spacing: .22em; color: #f1ede4; text-transform: uppercase; line-height: 1.75;
+               border-left: 1.3pt solid #e0a537; padding-left: .13in; }
   /* spine */
   .spine { left: 5.139in; width: 0.554in; background: #000; }
   .spine .txt { position: absolute; left: 50%; top: 50%; width: 7.1in; transform: translate(-50%, -50%) rotate(90deg);
@@ -38,7 +43,7 @@
   .front { left: 5.6930000000000005in; width: 5.139in; }
   .front img { width: 100%; height: 100%; object-fit: cover; object-position: 0 50%; display: block; }
 </style></head><body>
-  <div class="panel back"><div class="safe">
+  <div class="panel back"><img class="land" src="cover/back-landscape.jpg"><div class="safe">
     <div class="hook">If the forest calls your name —<br>don’t answer.</div>
     <div class="blurb">
       <p>In October 2026, Professor Parth went to Uttarakhand to <i>relax</i>. He took two friends, one driver, three sweaters, and a notebook for the legends he heard.</p>
