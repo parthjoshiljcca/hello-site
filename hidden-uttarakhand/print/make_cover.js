@@ -1,5 +1,5 @@
 // Builds the full-wrap paperback cover (back + spine + front) for Notion Press as a print-ready PDF:
-// the author's own finished front and back art (cover/front-final.png, cover/back-final.png) and a black spine.
+// the author's own finished front and back art (cover/front-final.jpg, cover/back-final.jpg) and a black spine.
 // Sizes follow Notion Press's 5x8 cover template: 0.139 in bleed all round, text kept in the safe
 // zone 0.5 in inside the trim, and the barcode and MRP box at the foot of the back left clear. Spine
 // width depends on page count and paper: Notion Press's template gives 0.563 in for 248 pages of
@@ -70,11 +70,11 @@ const page = `<!doctype html><html><head><meta charset="utf-8"><style>
   .front img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
   .back img.art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
 </style></head><body>
-  <div class="panel back"><img class="art" src="cover/back-final.png"></div>
+  <div class="panel back"><img class="art" src="cover/back-final.jpg"></div>
   <div class="panel spine"><div class="txt"><span class="t">HIDDEN UTTARAKHAND</span>
     <svg class="m" viewBox="0 0 64 34"><path d="M2 32 L20 10 L28 18 L40 2 L62 32 Z" fill="none" stroke="#c9a45a" stroke-width="3" stroke-linejoin="round"/></svg>
     <span class="a">PARTH D. JOSHI</span></div></div>
-  <div class="panel front"><img src="cover/front-final.png"></div>
+  <div class="panel front"><img src="cover/front-final.jpg"></div>
 </body></html>`;
 
 (async () => {
