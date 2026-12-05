@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>बर्बाद-ए-शहादत</title>
+  <meta name="description" content="बर्बाद-ए-शहादत — सूरज की एक नज़्म">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --paper: #fbf8f1;
+      --ink: #2a2420;
+      --muted: #7a6d62;
+      --accent: #b5481e;
+      --rule: #dccfbd;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #14110f;
+        --paper: #1b1714;
+        --ink: #ece4d8;
+        --muted: #9c8f82;
+        --accent: #e0793f;
+        --rule: #3a322b;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #14110f;
+      --paper: #1b1714;
+      --ink: #ece4d8;
+      --muted: #9c8f82;
+      --accent: #e0793f;
+      --rule: #3a322b;
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
+      line-height: 1.9;
+    }
+
+    main {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 4.5rem 16px 5rem;
+    }
+
+    header { text-align: center; margin-bottom: 3.5rem; }
+    .flame {
+      width: 10px; height: 10px; margin: 0 auto 1.5rem;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 18px 4px color-mix(in srgb, var(--accent) 45%, transparent);
+      animation: flicker 3.2s ease-in-out infinite;
+    }
+    @keyframes flicker {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      45% { opacity: .75; transform: scale(.88); }
+      70% { opacity: .95; transform: scale(1.05); }
+    }
+    h1 {
+      font-family: "Noto Serif Devanagari", serif;
+      font-weight: 600;
+      font-size: clamp(2rem, 7vw, 2.9rem);
+      letter-spacing: .01em;
+      margin: 0;
+      line-height: 1.4;
+    }
+    .rule {
+      width: 4rem; height: 1px; border: 0;
+      background: var(--accent);
+      margin: 1.4rem auto 0;
+    }
+
+    .stanza {
+      margin: 0 0 2.6rem;
+      font-size: clamp(1.12rem, 3.6vw, 1.32rem);
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .9s ease, transform .9s ease;
+    }
+    .stanza.visible { opacity: 1; transform: none; }
+    .stanza p { margin: 0; }
+    .stanza p + p { margin-top: .35rem; }
+    .name { color: var(--accent); }
+    .stanza.final p:last-child { font-style: italic; }
+
+    .sep {
+      text-align: center;
+      color: var(--muted);
+      letter-spacing: .6em;
+      margin: -0.8rem 0 2.6rem;
+      font-size: .9rem;
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.6rem;
+      border-top: 1px solid var(--rule);
+      text-align: right;
+      font-family: "Noto Serif Devanagari", serif;
+      font-weight: 600;
+      font-size: 1.25rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stanza { opacity: 1; transform: none; transition: none; }
+      .flame { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="flame" aria-hidden="true"></div>
+      <h1>बर्बाद-ए-शहादत</h1>
+      <hr class="rule">
+    </header>
+
+    <article>
+      <div class="stanza">
+        <p>काँप जाते हैं होंठ अक्सर, वाक़िया बयाँ करते,</p>
+        <p>जो काग़ज़ पर लिखना चाहूँ, अल्फ़ाज़ रूठ जाते हैं।</p>
+      </div>
+
+      <div class="stanza">
+        <p>वो क्या जुनून रहा होगा उनका, जो आज़ाद होना था!</p>
+        <p>आज़ादी के बाद क्या यूँ ही बर्बाद होना था?</p>
+      </div>
+
+      <div class="stanza">
+        <p>मतलब से भरी यह आज़ादी ही अगर अंजाम था,</p>
+        <p>तो ख़ुदगर्ज़ी के साथ वे भी जी लेते,</p>
+        <p>मर-मिटने का क्यों आग़ाज़ था?</p>
+      </div>
+
+      <div class="stanza">
+        <p>वक़्त और उम्र आशिक़ी की तो उनकी भी थी,</p>
+        <p>फिर क्यों उन्हें माशूक़ से, मुल्क से ज़्यादा मोहब्बत नहीं थी?</p>
+      </div>
+
+      <div class="stanza">
+        <p>जवानी का जोश और हमसफ़र की बाँहों की गर्मी तो उनके भी नसीब थी,</p>
+        <p>फिर क्यों अफ़सरों के कोड़े और बर्फ़ की ठंडी सिल्ली उन्हें ज़्यादा अज़ीज़ थी?</p>
+      </div>
+
+      <div class="stanza">
+        <p>आज़ादी का मतलब अगर घूस खाकर ही पेट फुलाना था,</p>
+        <p>फिर क्यों? दिनों भूख से तड़पकर <span class="name">भगत</span> को रहना था?</p>
+      </div>
+
+      <div class="stanza">
+        <p>देख यह हालत-ए-आज़ादी, <span class="name">बिस्मिल</span> न सह पाते,</p>
+        <p>सौ जन्म लेकर शहीदी का जज़्बा शायद फिर न रख पाते।</p>
+      </div>
+
+      <div class="stanza">
+        <p>भाषा के नाम राज्यों का बँटवारा देख <span class="name">अशफ़ाक़</span> आज रो देता,</p>
+        <p>“हिन्दी है हम, वतन हिन्दुस्तान हमारा” — यह कलमा वो शायद खो देता।</p>
+      </div>
+
+      <div class="stanza final">
+        <p>बढ़ती मज़हबी दूरियों को देख, रूहें भी उनकी तड़पती होंगी,</p>
+        <p>क्या यही सोचकर सरफ़रोशी की तमन्ना दिल में जगाई होगी????</p>
+      </div>
+    </article>
+
+    <footer>— सूरज</footer>
+  </main>
+
+  <script>
+    (function () {
+      var stanzas = document.querySelectorAll('.stanza');
+      if (!('IntersectionObserver' in window)) {
+        stanzas.forEach(function (s) { s.classList.add('visible'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.15 });
+      stanzas.forEach(function (s) { io.observe(s); });
+    })();
+  </script>
+</body>
+</html>
