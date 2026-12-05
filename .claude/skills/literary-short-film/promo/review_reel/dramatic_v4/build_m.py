@@ -3,11 +3,11 @@ import numpy as np,soundfile as sf
 FILM4='../sp/Man_Ek_Marusthal_FINAL_v7_4K.mp4'; FILM='../sp/Man_Ek_Marusthal_FINAL_v7.mp4'
 C0={c['id']:c for c in json.load(open('cards4.json'))};os.makedirs('segM',exist_ok=True)
 for m in json.load(open('multi.json')): C0[m['id']]=dict(m,type='multi')
-DEL={'mS':[0.25+0.5*k for k in range(7)],'mM':[0.3,2.7,5.2],'mL':[0.3,5.4]}
-PLAN=[('intro',0.6),('t1',1.4),('t2',2.3),('t3',1.8),('hook',0),('mS',7.2),('mM',10.6),
-      ('disha',3.0),('ly1',8.0),('mL',13.0),('tagline',3.2),('end',4.6)]
+DEL={'mS':[0.2+0.42*k for k in range(8)],'mM':[0.3,3.2,6.3,9.4],'mL':[0.3,5.4,10.4]}
+PLAN=[('intro',0.5),('t2',2.2),('t3',1.7),('hook',0),('mS',7.0),('mM',12.6),
+      ('disha',2.8),('ly1',7.8),('mL',15.4),('tagline',2.8),('end',4.1)]
 C=[dict(C0[i],dur=d) for i,d in PLAN]
-TARGET_A=91.6; SYNC=117.9
+TARGET_A=91.5; SYNC=117.9
 ids=[c['id'] for c in C]
 pre=sum(round(c['dur']*24) for c in C[:ids.index('disha')] if c['id']!='hook')
 C[ids.index('hook')]['dur']=((SYNC-TARGET_A)*24-pre)/24
@@ -60,7 +60,7 @@ def boom(g):
     cl=rng.standard_normal(len(x))*np.exp(-x*35)*0.3; bl,al=butter(2,700/(SR/2)); return g*(s+lfilter(bl,al,cl))
 def add(sig,t):
     i=int(t*SR); j=min(n,i+len(sig)); y[i:j]+=sig[:j-i,None]*0.55
-for key,g in (('t1',0.5),('hook',0.8),('disha',1.0),('tagline',0.9),('end',0.6)): add(boom(g),starts[ids.index(key)])
+for key,g in (('hook',0.8),('disha',1.0),('tagline',0.9),('end',0.6)): add(boom(g),starts[ids.index(key)])
 # duck music under the 2:01 black card so the boom lands
 i0=int(starts[ids.index('disha')]*SR); i1=int(starts[ids.index('ly1')]*SR)
 y[i0:i1]*=np.linspace(0.55,1,i1-i0)[:,None]

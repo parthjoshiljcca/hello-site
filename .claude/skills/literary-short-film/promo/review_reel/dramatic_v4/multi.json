@@ -1,3 +1,3 @@
-[{"id":"mS","size":"S","label":"On YouTube","items":["yt1","yt2","yt4","yt5","yt6","shivani","yt3"],"shot":30.0,"x":0.5},
- {"id":"mM","size":"M","label":"In your messages","items":["pujari","home","chetna"],"shot":102.0,"x":0.52},
- {"id":"mL","size":"Lg","label":"The ones that stayed with us","items":["meet2","rinki"],"shot":264.5,"x":0.56}]
+[{"id":"mS","size":"S","label":"On YouTube","items":["yt1","yt2","yt4","yt5","yt6","shivani","chetna","yt3"],"shot":30.0,"x":0.5},
+ {"id":"mM","size":"M","label":"In your messages","items":["pujari","home","tech","parthp"],"shot":102.0,"x":0.52},
+ {"id":"mL","size":"Lg","label":"The ones that stayed with us","items":["meet","meet2","rinki"],"shot":264.5,"x":0.56}]
