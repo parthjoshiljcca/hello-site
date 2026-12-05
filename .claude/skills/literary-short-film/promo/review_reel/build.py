@@ -17,7 +17,7 @@ for c,n in zip(C,fr):
     out=f"seg/{c['id']}.mp4"; files.append(out)
     end=c['type']=='end'
     bg="scale=-2:1920,crop=1080:1920,gblur=sigma=%d,eq=brightness=%s:saturation=0.8"%((14,'-0.30') if end else (40,'-0.16'))
-    pre=f"[0:v]crop=1920:804:0:138,{bg}[v1];" if end else f"[0:v]crop=1920:804:0:138,split[a][b];[a]{bg}[bg];[b]scale=1080:-2:flags=lanczos[fg];[bg][fg]overlay=0:330[v1];"
+    pre="color=0x0a0a0a:s=1080x1920:r=24[bg];[0:v]crop=1440:804:240:138,scale=1080:603:flags=lanczos[fg];[bg][fg]overlay=0:328:shortest=1[v1];"
     fc=pre+f"[1:v]format=rgba,fade=in:st=0:d=0.3:alpha=1,fade=out:st={d-0.3:.3f}:d=0.3:alpha=1[c];[v1][c]overlay=0:0,fps=24,format=yuv420p,setsar=1[v]"
     if c['id']=='hook': fc=fc.replace(',fps=24',',fade=in:st=0:d=1.6,fps=24')
     if c['type']=='black': fc=f"color=black:s=1080x1920:r=24,format=yuv420p,setsar=1[v]"

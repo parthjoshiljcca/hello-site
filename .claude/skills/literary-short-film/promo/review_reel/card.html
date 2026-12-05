@@ -1,45 +1,44 @@
 <html><head><meta charset=utf-8><style>
 @font-face{font-family:Guj;src:url('../../fonts/NotoSerifGujarati_wght.ttf')}
 @font-face{font-family:Dev;src:url('../../fonts/NotoSerifDevanagari-Regular.ttf')}
-@font-face{font-family:Corm;src:url('../../fonts/CormorantGaramond_wght.ttf')}
 @font-face{font-family:EBG;src:url('../../fonts/EBGaramond_wght.ttf')}
-html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;color:#f3ece0}
-.emo{font-family:'Noto Color Emoji'}
-.head{position:absolute;top:150px;left:0;right:0;text-align:center}
-.lbl{font-family:Corm;font-weight:600;font-size:26px;letter-spacing:.42em;color:#d4b57c;display:flex;align-items:center;justify-content:center;gap:22px}
-.lbl i{display:block;width:90px;height:1px;background:linear-gradient(90deg,transparent,#c9a463)}.lbl i:last-child{background:linear-gradient(90deg,#c9a463,transparent)}
-.ttl{font-family:Guj;font-size:66px;margin-top:6px;text-shadow:0 3px 18px rgba(0,0,0,.7)}
-.card{position:absolute;left:60px;right:60px;top:840px;background:rgba(12,8,5,.80);border:1.5px solid rgba(201,164,99,.55);border-radius:26px;padding:46px 50px 40px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
-.q{font-family:Corm;font-size:120px;line-height:.5;color:#c9a463;height:44px}
-.t{font-size:46px;line-height:1.45}
-.t.en{font-family:EBG,'Noto Color Emoji'}.t.gu{font-family:Guj,'Noto Color Emoji';font-size:42px;line-height:1.6}.t.hi{font-family:Dev,'Noto Color Emoji';font-size:42px;line-height:1.6}
-.small .t{font-size:38px}.small .t.gu{font-size:36px}
-.tr{font-family:EBG;font-style:italic;color:#cdb98f;font-size:30px;line-height:1.4;margin-top:20px}
-.who{margin-top:30px;padding-top:24px;border-top:1px solid rgba(201,164,99,.35);display:flex;align-items:center;gap:20px}
-.av{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:EBG;font-size:32px;color:#1b120a;background:#d9b77a;flex:none}
-.nm{font-family:EBG;font-size:32px;color:#f3ece0}.src{font-family:Corm;font-weight:600;font-size:22px;letter-spacing:.3em;color:#c9a463;text-transform:uppercase}
-.ts{color:#7fb6ff}
-.lyric{position:absolute;left:50px;right:50px;top:880px;text-align:center}
-.stamp{font-family:Corm;font-weight:600;font-size:28px;letter-spacing:.4em;color:#d4b57c;margin-bottom:28px}
-.lg{font-family:Guj;font-size:54px;line-height:1.6;text-shadow:0 3px 20px rgba(0,0,0,.9)}
-.le{font-family:EBG;font-style:italic;font-size:34px;color:#cdb98f;margin-top:24px;line-height:1.4;text-shadow:0 2px 12px rgba(0,0,0,.9)}
-.big{position:absolute;left:60px;right:60px;top:900px;text-align:center}
-.h1{font-family:EBG;font-size:64px;line-height:1.25}.h2{font-family:Corm;font-size:30px;letter-spacing:.35em;color:#cdb98f;margin-top:30px;text-transform:uppercase}
-.pt{display:flex;gap:18px;margin-top:26px;font-family:EBG;font-size:36px;line-height:1.3}.pt b{color:#d9b77a;font-weight:500}.pt s{text-decoration:none;color:#c9a463}
-.cr{font-family:Corm;text-align:center}.cr .r{font-size:22px;letter-spacing:.38em;color:#c9a463;font-weight:600;margin-top:30px}.cr .n{font-size:40px;letter-spacing:.2em;margin-top:6px}
-.cta{margin-top:50px;display:inline-block;font-family:Corm;font-weight:700;font-size:30px;letter-spacing:.2em;color:#1b120a;background:#d9b77a;padding:16px 34px;border-radius:40px}
+@font-face{font-family:Inter;src:url('../../fonts/Inter-400.ttf');font-weight:400}
+@font-face{font-family:Inter;src:url('../../fonts/Inter-500.ttf');font-weight:500}
+@font-face{font-family:Inter;src:url('../../fonts/Inter-600.ttf');font-weight:600}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;color:#f2f1ee}
+.top{position:absolute;top:232px;left:80px;right:80px;display:flex;justify-content:space-between;font-family:Inter;font-weight:500;font-size:21px;letter-spacing:.26em;color:#d9d8d4}
+.top span:last-child{color:#7c7b78;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.blk{position:absolute;left:80px;right:80px;top:1006px}
+.ctx{font-family:Inter;font-weight:500;font-size:21px;letter-spacing:.2em;color:#8c8b88;text-transform:uppercase;margin-bottom:26px}
+.t{font-size:54px;line-height:1.32;letter-spacing:-.003em}
+.t.en{font-family:EBG}.t.gu{font-family:Guj;font-size:46px;line-height:1.55}.t.hi{font-family:Dev;font-size:46px;line-height:1.55}
+.small .t.en{font-size:42px;line-height:1.36}.small .t.gu{font-size:38px}
+.tr{font-family:EBG;font-style:italic;color:#9b9a96;font-size:31px;line-height:1.38;margin-top:22px}
+.by{margin-top:40px;font-family:Inter;font-weight:500;font-size:28px;color:#f2f1ee}
+.src{font-family:Inter;font-size:20px;letter-spacing:.22em;color:#7c7b78;text-transform:uppercase;margin-top:10px}
+.ttl{font-family:Guj;font-size:98px;line-height:1.25}
+.sub{font-family:Inter;font-weight:500;font-size:22px;letter-spacing:.3em;color:#8c8b88;text-transform:uppercase;margin-top:18px}
+.it{font-family:EBG;font-style:italic;font-size:46px;margin-top:44px;color:#e8e7e3}
+.lg{font-family:Guj;font-size:52px;line-height:1.55}
+.le{font-family:EBG;font-style:italic;font-size:34px;color:#9b9a96;margin-top:22px;line-height:1.38}
+.row{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #2e2d2b;padding:22px 0;font-family:Inter;font-size:29px}
+.row span:last-child{color:#7c7b78;font-size:22px;letter-spacing:.1em;text-transform:uppercase}
+.cr{display:grid;grid-template-columns:1fr 1fr;gap:34px 40px;margin-top:56px}
+.cr div s{display:block;text-decoration:none;font-family:Inter;font-size:18px;letter-spacing:.24em;color:#7c7b78}
+.cr div b{display:block;font-family:Inter;font-weight:500;font-size:30px;letter-spacing:.12em;margin-top:8px}
 </style></head><body><div id=root></div><script>
-function H(label){return '<div class=head><div class=lbl><i></i>'+label+'<i></i></div><div class=ttl>મન એક મરુસ્થળ</div></div>'}
+const E=/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]+/gu;
+const strip=s=>s.replace(/\s*[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]+\s*(?=[A-Za-z\u0A80-\u0AFF\u0900-\u097F])/gu,' — ').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]/gu,'').replace(/\s+([.,!?])/g,'$1').replace(/\s{2,}/g,' ').trim();
+function hdr(c){return '<div class=top><span>MAN EK MARUSTHAL</span><span>'+(c.no||'')+'</span></div>'}
 function build(c){let h='';
 if(c.type=='black'){h=''}
-else if(c.type=='hook'){h='<div class=head style="top:850px"><div class=lbl><i></i>AUDIENCE REACTIONS<i></i></div></div><div class=big style="top:930px"><div class=ttl style="font-size:104px">મન એક મરુસ્થળ</div><div class=h2 style="font-size:25px;letter-spacing:.24em">A Gujarati Musical Literary Short Film</div><div class=h1 style="font-size:46px;margin-top:70px;font-style:italic;color:#efe3cc">Real messages. Real viewers.</div></div>'}
-else if(c.type=='c'){const ini=(c.name||'V').replace('@','').replace('Dr. ','')[0].toUpperCase();
-h=H(c.label||'WHAT YOU SAID')+'<div class="card'+(c.small?' small':'')+'"><div class=q>“</div><div class="t '+c.lang+'">'+c.text+'</div>'+(c.tr?'<div class=tr>'+c.tr+'</div>':'')+'<div class=who><div class=av>'+ini+'</div><div><div class=nm>'+(c.name||'A viewer')+'</div><div class=src>'+c.src+'</div></div></div></div>'}
-else if(c.type=='lyric'){h=H('THE MOMENT THEY TALKED ABOUT')+'<div class=lyric><div class=stamp>♪ '+c.stamp+'</div><div class=lg>'+c.gu+'</div><div class=le>'+c.en+'</div></div>'}
-else if(c.type=='summary'){h=H('ON YOUTUBE')+'<div class=card><div class=src style="letter-spacing:.25em">YouTube comment summary</div><div class="t en" style="font-size:36px;margin-top:18px">Viewers strongly resonated with the video\'s portrayal of the human life cycle and busy modern routines, praising the high quality of the Gujarati storytelling, lyrics, and visuals.</div>'+
-'<div class=pt><s>◆</s><div><b>Emotional Storyline Connection</b></div></div><div class=pt><s>◆</s><div><b>Production Quality Praise</b></div></div><div class=pt><s>◆</s><div><b>Demand for Similar Content</b></div></div></div>'}
-else if(c.type=='end'){h='<div class=big style="top:640px"><div class=ttl style="font-size:96px">મન એક મરુસ્થળ</div><div class=le style="margin-top:10px">A lifetime of dreams postponed for the people he loves.</div>'+
-'<div class=cr><div class=r style="margin-top:60px">STORY &amp; WORDS</div><div class=n>SURAJ JANI</div><div class=r>SCREENPLAY &amp; DIRECTION</div><div class=n>PARTH JOSHI</div><div class=r>A FILM BY</div><div class=n>PARTH JOSHI</div></div>'+
-'<div class=h1 style="font-size:44px;margin-top:60px;font-style:italic">Thank you for all the love ❤️</div><div class=cta>FULL FILM ON YOUTUBE</div><div class=h2 style="letter-spacing:.15em;text-transform:none;font-size:32px;margin-top:18px">@JoshiParth-Sir</div></div>'}
+else if(c.type=='hook'){h=hdr({no:'AUDIENCE REACTIONS'})+'<div class=blk><div class=ttl>મન એક મરુસ્થળ</div><div class=sub>A Gujarati Musical Literary Short Film</div><div class=it>What viewers said, in their own words.</div></div>'}
+else if(c.type=='c'){h=hdr(c)+'<div class="blk'+(c.small?' small':'')+'">'+(c.label?'<div class=ctx>'+c.label+'</div>':'')+'<div class="t '+c.lang+'">“'+strip(c.text)+'”</div>'+(c.tr?'<div class=tr>'+c.tr+'</div>':'')+'<div class=by>— '+(c.name||'A viewer')+'</div><div class=src>'+c.src+'</div></div>'}
+else if(c.type=='lyric'){h=hdr({no:c.stamp})+'<div class=blk><div class=ctx>The line viewers wrote about</div><div class=lg>'+c.gu+'</div><div class=le>'+c.en+'</div></div>'}
+else if(c.type=='summary'){h=hdr(c)+'<div class=blk><div class=ctx>YouTube comment summary</div><div class="t en" style="font-size:40px;line-height:1.36;margin-bottom:36px">Viewers strongly resonated with the video\'s portrayal of the human life cycle and busy modern routines, praising the high quality of the Gujarati storytelling, lyrics, and visuals.</div>'+
+'<div class=row><span>Emotional storyline connection</span><span>Frequently</span></div><div class=row><span>Production quality praise</span><span>Moderately</span></div><div class=row style="border-bottom:1px solid #2e2d2b"><span>Demand for similar content</span><span>Occasionally</span></div></div>'}
+else if(c.type=='end'){h=hdr({no:''})+'<div class=blk><div class=ttl style="font-size:84px">મન એક મરુસ્થળ</div><div class=it style="font-size:38px;margin-top:14px;color:#9b9a96">Thank you for watching, and for writing to us.</div>'+
+'<div class=cr><div><s>STORY &amp; WORDS</s><b>SURAJ JANI</b></div><div><s>SCREENPLAY &amp; DIRECTION</s><b>PARTH JOSHI</b></div><div><s>ORIGINAL SCORE</s><b>PARTH JOSHI</b></div><div><s>A FILM BY</s><b>PARTH JOSHI</b></div></div>'+
+'<div class=it style="font-size:40px;margin-top:64px">Full film on YouTube</div><div class=src style="font-size:24px;letter-spacing:.12em;text-transform:none;margin-top:12px">youtube.com/@JoshiParth-Sir</div></div>'}
 document.getElementById('root').innerHTML=h;}
 </script></body></html>
