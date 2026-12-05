@@ -28,6 +28,15 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 .cr{display:grid;grid-template-columns:1fr 1fr;gap:30px 40px;margin-top:50px}
 .cr s{display:block;text-decoration:none;font-family:Inter;font-size:18px;letter-spacing:.24em;color:#85837f}
 .cr b{display:block;font-family:Inter;font-weight:500;font-size:30px;letter-spacing:.12em;margin-top:8px}
+.mg{position:absolute;left:0;right:0;top:0;height:1920px;background:linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,0) 220px,rgba(0,0,0,0) 420px,rgba(0,0,0,.8) 780px,#000 1060px,#000 100%)}
+.mb{position:absolute;left:84px;right:84px;bottom:240px}
+.mi{padding:26px 0;border-top:1px solid rgba(255,255,255,.14)}.mi:first-of-type{border-top:0;padding-top:0}
+.mi .t{text-shadow:none}.S .mi{padding:19px 0}.S .t.en{font-size:37px;line-height:1.24}.S .t.gu{font-size:32px;line-height:1.45}.S .by{font-size:20px;margin-top:8px}
+.M .t.en{font-size:38px;line-height:1.3}.M .t.gu,.M .t.hi{font-size:33px;line-height:1.55}
+.Lg .t.en{font-size:35px;line-height:1.34}
+.mi .tr{font-size:26px;margin-top:10px;line-height:1.32}
+.mi .by{font-size:22px;margin-top:12px;color:#e4e2de}.mi .by i{font-style:normal;font-weight:400;color:#85837f;letter-spacing:.22em;font-size:16px;margin-left:12px;text-transform:uppercase}
+.mi .ctx{font-size:17px;margin-bottom:12px}
 </style></head><body><div class=L id=base></div><div class=L id=q></div><div class=L id=a></div><script>
 const strip=s=>s.replace(/\s*[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]+\s*(?=[A-Za-z઀-૿ऀ-ॿ])/gu,' — ').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]/gu,'').replace(/\s+([.,!?])/g,'$1').replace(/\s{2,}/g,' ').trim();
 function build(c){let B='<div class=grad></div>',Q='',A='';
@@ -45,4 +54,15 @@ else if(c.type=='end'){Q='<div class=bot style="bottom:300px"><div class=ttl sty
 if(c.type=='c'){A='<div class="bot'+(c.small?' small':'')+'"><div style="visibility:hidden">'+(c.label?'<div class=ctx>'+c.label+'</div>':'')+'<div class="t '+c.lang+'">“'+strip(c.text)+'”</div>'+(c.tr?'<div class=tr>'+c.tr+'</div>':'')+'</div><div style="margin-top:38px" class=by>— '+(c.name||'A viewer')+'</div><div class=src>'+c.src+'</div></div>'}
 document.getElementById('base').innerHTML=B;document.getElementById('q').innerHTML=Q;document.getElementById('a').innerHTML=A;}
 function only(id){for(const k of['base','q','a'])document.getElementById(k).style.visibility=(k==id?'visible':'hidden')}
+
+function buildMulti(c,items){
+let h='<div class="mb '+c.size+'"><div class=ctx data-l=1>'+c.label+'</div>';
+items.forEach((it,k)=>{h+='<div class=mi data-k='+k+'>'+(it.label?'<div class=ctx>'+it.label+'</div>':'')+'<div class="t '+it.lang+'">“'+strip(it.text)+'”</div>'+(it.tr&&c.size!='S'?'<div class=tr>'+it.tr+'</div>':'')+'<div class=by>— '+it.name+'<i>'+it.src+'</i></div></div>'});
+h+='</div>';
+document.getElementById('base').innerHTML='<div class=mg></div>'+h;
+document.querySelectorAll('#base .mi').forEach(e=>e.style.visibility='hidden');
+document.getElementById('q').innerHTML=h;document.querySelector('#q [data-l]').style.visibility='hidden';
+document.getElementById('a').innerHTML='';
+return Math.round(document.querySelector('#q .mb').getBoundingClientRect().top)}
+function showItem(k){document.querySelectorAll('#q .mi').forEach(e=>e.style.visibility=(+e.dataset.k==k?'visible':'hidden'))}
 </script></body></html>
