@@ -1,0 +1,48 @@
+<html><head><meta charset=utf-8><style>
+@font-face{font-family:Guj;src:url('../../../fonts/NotoSerifGujarati_wght.ttf')}
+@font-face{font-family:Dev;src:url('../../../fonts/NotoSerifDevanagari-Regular.ttf')}
+@font-face{font-family:EBG;src:url('../../../fonts/EBGaramond_wght.ttf')}
+@font-face{font-family:Inter;src:url('../../../fonts/Inter-400.ttf');font-weight:400}
+@font-face{font-family:Inter;src:url('../../../fonts/Inter-500.ttf');font-weight:500}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;color:#f4f2ee}
+.L{position:absolute;inset:0}
+.grad{position:absolute;left:0;right:0;top:0;height:1920px;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 260px,rgba(0,0,0,0) 860px,rgba(0,0,0,.72) 1130px,#000 1350px,#000 100%)}
+.bot{position:absolute;left:84px;right:84px;bottom:340px}
+.ctx{font-family:Inter;font-weight:500;font-size:22px;letter-spacing:.24em;color:#a9a7a2;text-transform:uppercase;margin-bottom:26px}
+.t{font-size:58px;line-height:1.28;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.t.en{font-family:EBG}.t.gu{font-family:Guj;font-size:48px;line-height:1.55}.t.hi{font-family:Dev;font-size:48px;line-height:1.55}
+.small .t.en{font-size:44px;line-height:1.32}.small .t.gu{font-size:40px}
+.tr{font-family:EBG;font-style:italic;color:#a9a7a2;font-size:32px;line-height:1.36;margin-top:22px}
+.by{font-family:Inter;font-weight:500;font-size:28px;letter-spacing:.04em}
+.src{font-family:Inter;font-size:20px;letter-spacing:.24em;color:#85837f;text-transform:uppercase;margin-top:10px}
+.mid{position:absolute;left:90px;right:90px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.line{font-family:EBG;font-size:62px;line-height:1.3}
+.cap{font-family:Inter;font-weight:500;font-size:30px;letter-spacing:.34em;color:#cfcdc8}
+.ttl{font-family:Guj;font-size:110px;line-height:1.2;text-shadow:0 4px 40px rgba(0,0,0,.8)}
+.sub{font-family:Inter;font-weight:500;font-size:22px;letter-spacing:.32em;color:#b5b3ae;text-transform:uppercase;margin-top:20px}
+.lg{font-family:Guj;font-size:56px;line-height:1.5;text-shadow:0 2px 24px rgba(0,0,0,.7)}
+.le{font-family:EBG;font-style:italic;font-size:36px;color:#b5b3ae;margin-top:22px;line-height:1.36}
+.big{font-family:EBG;font-size:260px;line-height:1;letter-spacing:-.01em}
+.row{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.18);padding:20px 0;font-family:Inter;font-size:28px}
+.row span:last-child{color:#85837f;font-size:20px;letter-spacing:.14em;text-transform:uppercase;padding-top:6px}
+.cr{display:grid;grid-template-columns:1fr 1fr;gap:30px 40px;margin-top:50px}
+.cr s{display:block;text-decoration:none;font-family:Inter;font-size:18px;letter-spacing:.24em;color:#85837f}
+.cr b{display:block;font-family:Inter;font-weight:500;font-size:30px;letter-spacing:.12em;margin-top:8px}
+</style></head><body><div class=L id=base></div><div class=L id=q></div><div class=L id=a></div><script>
+const strip=s=>s.replace(/\s*[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]+\s*(?=[A-Za-z઀-૿ऀ-ॿ])/gu,' — ').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]/gu,'').replace(/\s+([.,!?])/g,'$1').replace(/\s{2,}/g,' ').trim();
+function build(c){let B='<div class=grad></div>',Q='',A='';
+if(c.type=='black'){B=''}
+else if(c.type=='line'){B='';Q='<div class=mid><div class="'+(c.cls||'line')+'">'+c.text+'</div></div>'}
+else if(c.type=='hook'){Q='<div class=bot><div class=ttl>મન એક મરુસ્થળ</div><div class=sub>Audience reactions</div></div>'}
+else if(c.type=='c'){Q='<div class="bot'+(c.small?' small':'')+'"><div style="visibility:hidden" class=hid></div>'+(c.label?'<div class=ctx>'+c.label+'</div>':'')+'<div class="t '+c.lang+'">“'+strip(c.text)+'”</div>'+(c.tr?'<div class=tr>'+c.tr+'</div>':'')+'<div style="height:118px"></div></div>';
+ A='<div class=bot><div style="visibility:hidden">'+Q.replace(/^<div class="bot[^"]*">/,'')+'</div></div>'}
+else if(c.type=='disha'){B='';Q='<div class=mid><div class=big>2:01</div></div>';A='<div class=mid style="top:820px"><div class="t en" style="font-size:48px;margin-top:0">“here the peak lyrics connects to our emotions!”</div><div style="margin-top:34px" class=by>— @DishaRathod-d2i</div><div class=src>YouTube</div></div>'}
+else if(c.type=='lyric'){Q='<div class=bot><div class=ctx>'+c.stamp+'</div><div class=lg>'+c.gu+'</div><div class=le>'+c.en+'</div></div>'}
+else if(c.type=='summary'){Q='<div class=bot><div class=ctx>YouTube comment summary</div><div class="t en" style="font-size:40px;line-height:1.34;margin-bottom:34px">“Viewers strongly resonated with the video\'s portrayal of the human life cycle and busy modern routines…”</div><div class=row><span>Emotional storyline connection</span><span>Frequently</span></div><div class=row><span>Production quality praise</span><span>Moderately</span></div><div class=row style="border-bottom:1px solid rgba(255,255,255,.18)"><span>Demand for similar content</span><span>Occasionally</span></div></div>'}
+else if(c.type=='tagline'){B='';Q='<div class=mid><div class=lg style="font-size:60px">એક જીવન...<br>અનેક અધૂરી આશાઓ...</div></div>';A='<div class=mid style="top:520px"><div class=le style="font-size:34px">A lifetime of dreams postponed for the people he loves.</div></div>'}
+else if(c.type=='end'){Q='<div class=bot style="bottom:300px"><div class=ttl style="font-size:96px">મન એક મરુસ્થળ</div><div class=cr><div><s>STORY &amp; WORDS</s><b>SURAJ JANI</b></div><div><s>SCREENPLAY &amp; DIRECTION</s><b>PARTH JOSHI</b></div><div><s>ORIGINAL SCORE</s><b>PARTH JOSHI</b></div><div><s>A FILM BY</s><b>PARTH JOSHI</b></div></div></div>';
+ A='<div class=bot style="bottom:150px"><div class=by style="font-family:EBG;font-style:italic;font-size:38px;font-weight:400">Watch the full film on YouTube</div><div class=src style="text-transform:none;letter-spacing:.1em;font-size:24px">youtube.com/@JoshiParth-Sir</div></div>'}
+if(c.type=='c'){A='<div class="bot'+(c.small?' small':'')+'"><div style="visibility:hidden">'+(c.label?'<div class=ctx>'+c.label+'</div>':'')+'<div class="t '+c.lang+'">“'+strip(c.text)+'”</div>'+(c.tr?'<div class=tr>'+c.tr+'</div>':'')+'</div><div style="margin-top:38px" class=by>— '+(c.name||'A viewer')+'</div><div class=src>'+c.src+'</div></div>'}
+document.getElementById('base').innerHTML=B;document.getElementById('q').innerHTML=Q;document.getElementById('a').innerHTML=A;}
+function only(id){for(const k of['base','q','a'])document.getElementById(k).style.visibility=(k==id?'visible':'hidden')}
+</script></body></html>

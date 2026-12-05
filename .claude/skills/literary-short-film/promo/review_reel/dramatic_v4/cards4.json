@@ -1,0 +1,277 @@
+[
+ {
+  "id": "intro",
+  "type": "black",
+  "dur": 1.0,
+  "shot": 0
+ },
+ {
+  "id": "t1",
+  "type": "line",
+  "dur": 2.0,
+  "shot": 0,
+  "cls": "cap",
+  "text": "5 December · 11:11 AM"
+ },
+ {
+  "id": "t2",
+  "type": "line",
+  "dur": 2.6,
+  "shot": 0,
+  "text": "We released a film about one man’s whole life."
+ },
+ {
+  "id": "t3",
+  "type": "line",
+  "dur": 2.4,
+  "shot": 0,
+  "text": "Then you started writing to us."
+ },
+ {
+  "id": "hook",
+  "type": "hook",
+  "dur": 3.5,
+  "shot": 11.6,
+  "x": 0.42
+ },
+ {
+  "id": "yt1",
+  "type": "c",
+  "dur": 2.4,
+  "shot": 19.8,
+  "src": "YouTube",
+  "name": "@khushalivala6009",
+  "lang": "gu",
+  "text": "હૃદયસ્પર્શી... ખૂબ જ સુંદર!✨",
+  "tr": "Heart-touching… so beautiful!",
+  "x": 0.52
+ },
+ {
+  "id": "yt2",
+  "type": "c",
+  "dur": 2.4,
+  "shot": 30.0,
+  "src": "YouTube",
+  "name": "@ThakkarMeet-i7l",
+  "lang": "en",
+  "text": "Heart touching story and real life story of every person",
+  "x": 0.6
+ },
+ {
+  "id": "yt3",
+  "type": "c",
+  "dur": 2.4,
+  "shot": 47.3,
+  "src": "YouTube",
+  "name": "@pinakvyas2205",
+  "lang": "en",
+  "text": "Heart Touching Story. Aaj Na Darek Manas Ni Busy Life Ne Story Che.",
+  "tr": "The story of every person's busy life today.",
+  "x": 0.47
+ },
+ {
+  "id": "yt4",
+  "type": "c",
+  "dur": 2.4,
+  "shot": 54.3,
+  "src": "YouTube",
+  "name": "@JanviNankani-vd3bt",
+  "lang": "en",
+  "text": "Lyrics and visuals best🔥🔥🥹🥹",
+  "x": 0.38
+ },
+ {
+  "id": "yt5",
+  "type": "c",
+  "dur": 2.4,
+  "shot": 63.5,
+  "src": "YouTube",
+  "name": "@ParthDave-n8d",
+  "lang": "en",
+  "text": "Portraying and metaphors are on point ✨✨👏👏👏",
+  "x": 0.5
+ },
+ {
+  "id": "yt6",
+  "type": "c",
+  "dur": 2.4,
+  "shot": 68.2,
+  "src": "YouTube",
+  "name": "@nilkanthbavadiya9019",
+  "lang": "gu",
+  "text": "ખૂબ સરસ શુધ્ધ ગુજરાતી માં બનાવ્યું",
+  "tr": "Made so beautifully, in pure Gujarati.",
+  "x": 0.45
+ },
+ {
+  "id": "shivani",
+  "type": "c",
+  "dur": 2.4,
+  "shot": 78.2,
+  "src": "YouTube",
+  "name": "@ShivaniModi15",
+  "lang": "en",
+  "text": "Very Heart touching a life cycle of a person 👶🧑🏻👨🏼‍🦳",
+  "x": 0.6
+ },
+ {
+  "id": "tech",
+  "type": "c",
+  "dur": 5.5,
+  "shot": 88.7,
+  "src": "YouTube · pinned",
+  "name": "@Tech-with-world",
+  "lang": "gu",
+  "text": "ચોક્કસ બાળપણ થી શરૂ થયેલી સફર અને એ સફર ના બદલાવો માણસ ને એક અલગ જ દોડ તરફ દોરી જાય છે.<br>ખરેખર અદભુત રચના 🙏❤️",
+  "tr": "The journey that begins in childhood, and its changes, lead a person into a different race altogether. Truly a wonderful creation.",
+  "x": 0.56
+ },
+ {
+  "id": "chetna",
+  "type": "c",
+  "dur": 3.5,
+  "shot": 95.2,
+  "src": "YouTube",
+  "name": "@chetnamaru4895",
+  "lang": "en",
+  "text": "Everything is perfect and the story is heart touching for real 👏 we want more content like this",
+  "x": 0.55
+ },
+ {
+  "id": "pujari",
+  "type": "c",
+  "dur": 5.0,
+  "shot": 102.0,
+  "src": "WhatsApp",
+  "name": "Dr. Ramshankar Pujari Sir",
+  "lang": "hi",
+  "text": "मृगतृष्णा के कारण इंसान या तो भविष्य की योजनाओं में उलझा रहता है या अतीत के पछतावे में, और आज के सुख को खो देता है।",
+  "tr": "Chasing a mirage, we stay caught in plans for the future or regrets of the past, and lose the joy of today.",
+  "x": 0.52
+ },
+ {
+  "id": "home",
+  "type": "c",
+  "dur": 5.0,
+  "shot": 112.4,
+  "src": "WhatsApp",
+  "name": "Adv. D. V. Joshi",
+  "lang": "gu",
+  "text": "ખુબ જ હૃદય સ્પર્શી ફિલ્મ છે. જીવનમાં એક ઉમદા વિચાર સરણી પ્રસ્તુત કરવા માટે પાર્થ અને સુરજને ખુબ ખુબ શુભેચ્છાઓ અને અભિનંદન.💐",
+  "tr": "A deeply heart-touching film. Many good wishes and congratulations to Parth and Suraj for presenting such a noble thought on life.",
+  "x": 0.5
+ },
+ {
+  "id": "disha",
+  "type": "disha",
+  "dur": 3.0,
+  "shot": "sync",
+  "src": "YouTube",
+  "name": "@DishaRathod-d2i",
+  "lang": "en",
+  "text": "2:01 here the peak lyrics connects to our emotions!❤️🫠"
+ },
+ {
+  "id": "ly1",
+  "type": "lyric",
+  "dur": 8.9,
+  "shot": "sync",
+  "stamp": "2:01",
+  "gu": "બાળપણમાં જોયેલા સપનાઓને અભરાઈએ ચડાવી<br>જ્યારે માણસ જવાબદાર બની જાય છે",
+  "en": "When a man shelves the dreams he saw as a child and becomes responsible,",
+  "x": 0.4
+ },
+ {
+  "id": "ly2",
+  "type": "lyric",
+  "dur": 7.4,
+  "shot": "sync",
+  "stamp": "2:11",
+  "gu": "કદાચ ત્યારે જ આ મન,<br>મરુ સ્થળ બની ને રહી જાય છે...",
+  "en": "perhaps that is when this mind becomes a desert...",
+  "x": 0.6
+ },
+ {
+  "id": "meet",
+  "type": "c",
+  "dur": 7.5,
+  "shot": 161.9,
+  "src": "WhatsApp",
+  "name": "Meet",
+  "lang": "en",
+  "small": 1,
+  "text": "One man's whole life in about five minutes, from childhood dreams to the setting sun, and it still doesn't feel rushed. … It's the story of so many fathers around us who quietly give up their own dreams for everyone else and never say a word.",
+  "x": 0.45
+ },
+ {
+  "id": "meet2",
+  "type": "c",
+  "dur": 7.5,
+  "shot": 171.9,
+  "src": "WhatsApp",
+  "name": "Meet",
+  "lang": "en",
+  "small": 1,
+  "text": "Parth sir, hats off to you 🙌 The screenplay, the direction and the sound all work together so well. You took Suraj Jani's beautiful words and turned them into something we can actually see and feel. … Not many people are trying something this new with Gujarati literature, and you've done it with so much heart.",
+  "x": 0.48
+ },
+ {
+  "id": "parthp",
+  "type": "c",
+  "dur": 6.5,
+  "shot": 185.8,
+  "src": "WhatsApp",
+  "name": "Parth P.",
+  "lang": "en",
+  "small": 1,
+  "text": "Parth sir mara mummy ne bau gamiu short film 😍 … ek dam proper lage nai ke aa koi Ai thi banau che … All over badha joi ske evu film htu like relate kri ske 🙌",
+  "tr": "My mother loved the short film… it doesn't feel at all like it was made with AI. A film everyone can watch and relate to.",
+  "x": 0.48
+ },
+ {
+  "id": "review",
+  "type": "c",
+  "dur": 7.0,
+  "shot": 209.3,
+  "src": "Written review",
+  "name": "",
+  "lang": "en",
+  "small": 1,
+  "text": "I just watched 'Man Ek Marusthal' and it truly touched my heart… What I loved most was how it portrays how we often lose ourselves in the daily grind of life. … Everyone should watch it at least once...",
+  "x": 0.68
+ },
+ {
+  "id": "summary",
+  "type": "summary",
+  "dur": 5.5,
+  "shot": 255.5,
+  "x": 0.42
+ },
+ {
+  "id": "rinki",
+  "type": "c",
+  "dur": 8.0,
+  "shot": 264.5,
+  "src": "WhatsApp",
+  "name": "Rinki",
+  "lang": "en",
+  "small": 1,
+  "label": "She doesn't speak Gujarati.",
+  "text": "Life ke upr hai bohot relatable laga muje mast jesa ham sochte hai waisa hota nahi hai responsibilities aajati hai to bohot saari dreams pure nahi ho paate and muje ek or chij lagi jo ham sochte reh jate hai ab next yye karenge wo hota nahi hai or puri life nikal jati hai",
+  "tr": "Responsibilities come, many dreams stay unfulfilled, and while we keep saying ‘next we’ll do this’, a whole life passes by.",
+  "x": 0.56
+ },
+ {
+  "id": "tagline",
+  "type": "tagline",
+  "dur": 4.0,
+  "shot": 0
+ },
+ {
+  "id": "end",
+  "type": "end",
+  "dur": 6.5,
+  "shot": 293.5,
+  "x": 0.5
+ }
+]
