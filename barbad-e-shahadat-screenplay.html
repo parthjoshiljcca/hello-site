@@ -117,7 +117,11 @@
     }
     @media print {
       body { background: #fff; }
-      .scene, .box { break-inside: avoid; }
+      .box, .verse, .side, .dialogue, .beat, .scene-head { break-inside: avoid; }
+      .scene-head { break-after: avoid; }
+      main { padding-top: 0; }
+      .end { break-before: avoid; margin-top: 1rem; }
+      .scene-body > .beat:last-of-type { break-after: avoid; }
     }
   </style>
 </head>
