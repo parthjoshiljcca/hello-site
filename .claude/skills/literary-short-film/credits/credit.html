@@ -1,0 +1,35 @@
+<html><head><style>
+@font-face{font-family:Corm;src:url('../fonts/CormorantGaramond_wght.ttf')}
+@font-face{font-family:Dev;src:url('../fonts/NotoSerifDevanagari-Regular.ttf')}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transparent}
+body.black{background:radial-gradient(ellipse at center,#16110c 0%,#070504 70%,#030202 100%)}
+.wrap{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Corm,Dev;text-align:center}
+.wrap.low{justify-content:flex-end;padding-bottom:300px;box-sizing:border-box}
+.rolerow{display:flex;align-items:center;gap:26px;margin-bottom:22px}
+.rule{height:1px;width:0;background:linear-gradient(90deg,transparent,#c9ae78)}
+.rule.r{background:linear-gradient(90deg,#c9ae78,transparent)}
+.dot{width:6px;height:6px;transform:rotate(45deg);background:#c9ae78;opacity:0}
+.role{font-size:25px;font-weight:500;letter-spacing:.42em;text-transform:uppercase;color:#cdb98f;opacity:0}
+.name{font-size:66px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#f1ebe0;opacity:0;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.wrap.bar{justify-content:flex-start;padding-top:24px;box-sizing:border-box}
+.bar .rolerow{margin-bottom:8px;gap:16px}.bar .role{font-size:17px;letter-spacing:.42em}.bar .name{font-size:40px;letter-spacing:.24em;text-shadow:none}
+.small{font-size:30px;letter-spacing:.5em;color:#cdb98f}
+</style></head><body><div class=wrap id=w></div>
+<script>
+function build(spec){
+ document.body.className=spec.black?'black':'';
+ const w=document.getElementById('w'); if(spec.low) w.classList.add('low'); if(spec.bar) w.classList.add('bar');
+ let h='';
+ if(spec.role) h+='<div class=rolerow><div class="rule"></div><div class=dot></div><div class=role>'+spec.role+'</div><div class=dot></div><div class="rule r"></div></div>';
+ h+='<div class=name>'+spec.name+'</div>';
+ if(spec.sub) h+='<div class="role" style="margin-top:22px">'+spec.sub+'</div>';
+ w.innerHTML=h;
+ const D=spec.dur*1000, out=900;
+ document.querySelectorAll('.rule').forEach(e=>e.animate([{width:'0px'},{width:(spec.bar?'90px':'150px')}],{duration:1400,delay:200,fill:'both',easing:'cubic-bezier(.2,.7,.2,1)'}));
+ document.querySelectorAll('.dot').forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:800,delay:700,fill:'both'}));
+ const ins=(e,d,t0,t1)=>e.animate([{opacity:0,filter:'blur(10px)',letterSpacing:t0},{opacity:1,filter:'blur(0px)',letterSpacing:t1}],{duration:1600,delay:d,fill:'both',easing:'cubic-bezier(.2,.7,.2,1)'});
+ document.querySelectorAll('.role').forEach((e,i)=>ins(e,250+i*500,'.7em','.42em'));
+ document.querySelectorAll('.name').forEach(e=>ins(e,600,'.42em','.2em'));
+ document.querySelectorAll('.wrap > *').forEach(e=>e.animate([{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(6px)'}],{duration:out,delay:D-out,fill:'forwards',easing:'ease-in'}));
+}
+</script></body></html>

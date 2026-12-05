@@ -1,0 +1,248 @@
+{
+ "1": {
+  "use": "S01_v2",
+  "note": "wooden ghodiya, brass ghughra bells, baby reaches; sparkle watermark bottom-right -> crop=1113:626:0:47",
+  "old": "in001"
+ },
+ "2": {
+  "use": "S02_v2",
+  "note": "mother carries baby in courtyard, peacock left, parrot in tree, baby looks up-right; no watermark seen; near-silent audio",
+  "old": "in002"
+ },
+ "3": {
+  "use": "S03_v2",
+  "note": "peacock walks off, parrots fly over rooftops, close-up baby gazing at sky; has internal cuts; sparkle watermark bottom-right -> crop",
+  "old": "in003"
+ },
+ "4": {
+  "use": "S04_v2",
+  "note": "boy ~7 runs down lane flying kite, kids playing behind; sparkle watermark -> crop"
+ },
+ "5": {
+  "use": "S05_v2",
+  "note": "kids in lane, boy on bicycle enters frame and rides away, our boy stops and watches; wide only, no spoke close-up; sparkle watermark -> crop"
+ },
+ "5b": {
+  "use": "S05A_b",
+  "in": 4.2,
+  "out": 8.8,
+  "note": "redo wheel close-up: rear wheel+pedal pass, boy seen through spokes, bike exits leaving boy alone; avoid jump at 4.0"
+ },
+ "5A": {
+  "use": "new_c294",
+  "in": 0.05,
+  "out": 10.0,
+  "note": "UPDATED: full clip kept per user; 0.42 and 7.62 flags are just fast hand motion, not glitches",
+  "old": "S05A"
+ },
+ "6": {
+  "use": "S06",
+  "note": "opens close on hand writing (match cut from 5A pencil hand), pulls back to 19yo studying under lamp at night; sparkle watermark -> crop",
+  "transition": "match cut from 5A (hard cut)"
+ },
+ "_format": {
+  "look": "CinemaScope 2.39:1 letterbox in 1920x1080",
+  "default_band": "crop=1280:536:0:42 (y<=578 hides logo at ~582-618)",
+  "per_shot_y": "adjust 0..42 if needed, must keep y+536<=580"
+ },
+ "_title": "title3 (Gujarati title + Gujarati tagline + English screenplay tagline)",
+ "7A": {
+  "use": "S07A",
+  "in": 0.7,
+  "out": 6.0,
+  "note": "two friends on 90s motorcycle smiling/waving to camera (POV); first 0.6s flicker skipped"
+ },
+ "7C": {
+  "use": "S07C",
+  "in": 0.6,
+  "out": 8.5,
+  "note": "back view young man alone, motorcycle rides away, dust settles; same lane as 7A; jump at 0.5 skipped"
+ },
+ "7B": {
+  "use": "S07B",
+  "in": 3.0,
+  "out": 10.0,
+  "note": "young man at doorway smiling at camera (friends POV), glances back inside, turns back, smile softens; motion flags 3.6-4.0 & 5.8-7.0 are head turns"
+ },
+ "8": {
+  "use": "S08",
+  "in": 0.05,
+  "out": 10.0,
+  "note": "night: at window, turns, camera pans as he walks to desk, sits, adjusts lamp, opens books; 2.2-5.2 flags = camera pan"
+ },
+ "_title_reveal": "mid-film after S03 slow close-up on P1 refrain (song 35s -> film ~36); 7A to trim to ~3.6s so P3 starts on 7B",
+ "9": {
+  "use": "S09",
+  "in": 0.05,
+  "out": 10.0,
+  "note": "job letter, parents read with pride, he bends to touch feet (5.7-8 motion flags = bending), mother blesses"
+ },
+ "10": {
+  "use": "S10",
+  "in": 0.05,
+  "out": 10.0,
+  "note": "walks up to showroom, stops, gazes at motorcycle behind glass, faint reflection, lingers; 1.5-3.6 flags = walking"
+ },
+ "10A": {
+  "use": "S10A",
+  "in": 0.05,
+  "out": 10.0,
+  "note": "cracked wall, damaged roof, worn door; he looks around then lifts savings envelope from his side (3.3-3.6 = natural lift, not a glitch)"
+ },
+ "11_later": {
+  "use": "S11a",
+  "in": 0.05,
+  "out": 10.0,
+  "note": "parents walk restored home, mother runs palm on new wall, father pleased, son behind watching; no glitches"
+ },
+ "11_montage": {
+  "use": "S11m",
+  "in": 0.05,
+  "out": 10.0,
+  "note": "hands plaster cracked wall, lay bricks, pull back to courtyard under repair"
+ },
+ "12": {
+  "use": "S12",
+  "in": 0.05,
+  "out": 10.0,
+  "note": "groom & bride seated in mandap, shy glance at each other and smile; 4.0 flag checked: smooth head turn, no glitch"
+ },
+ "13": {
+  "use": "S13",
+  "in": 0.05,
+  "out": 10.0,
+  "note": "father holds newborn, adjusts grip, looks down softly, then at wife, both smile; 4.5/5.5 flags = arm adjustment, smooth"
+ },
+ "12a": {
+  "use": "S12pre",
+  "in": 6.0,
+  "out": 10.0,
+  "note": "wedding at sacred fire: family gathers around couple, elders bless, kids lean in (family photo moment); placed BEFORE 12 couple-alone shot; 6.46 flag smooth"
+ },
+ "14": {
+  "use": "S14",
+  "in": 0.0,
+  "out": 8.0,
+  "note": "night, father comes home, hands gift boxes/sweets to son and daughter; 8s clip, no glitches"
+ },
+ "14a": {
+  "use": "S14diya",
+  "in": 0.0,
+  "out": 4.0,
+  "note": "row of clay diyas on doorstep at dusk, Diwali establishing; placed BEFORE 14; Grok logo hidden by scope band; 2.33 flag = flame flicker"
+ },
+ "15B": {
+  "use": "S15B",
+  "in": 0.0,
+  "out": 4.0,
+  "note": "Diwali night lane, two young riders pass on motorcycle and disappear into dark lane, fireworks burst in sky; no glitches; Grok logo hidden by scope band"
+ },
+ "15A": {
+  "use": "S15A",
+  "in": 0.15,
+  "out": 6.0,
+  "note": "man (30s) stands at doorway on Diwali night, warm light behind, diyas on step, dark lane to right; first frame jump skipped; diyas at bottom fall under scope band"
+ },
+ "15C": {
+  "use": "S15C",
+  "in": 6.1,
+  "out": 11.95,
+  "note": "looks toward lane, faint wistful smile grows, turns and walks back inside into warm light; seam at 6.0 skipped; 9.7+ flags = turning/walking"
+ },
+ "16": {
+  "use": "S16",
+  "in": 0.05,
+  "out": 10.0,
+  "note": "man in 40s at car showroom glass, push-in, smiles dreaming, lingers, then walks on; 9.4+ flags = walking away with camera, smooth"
+ },
+ "17": {
+  "segments": [
+   [
+    "S17_v2",
+    0.7,
+    2.9
+   ],
+   [
+    "S17_v2",
+    3.0,
+    5.9
+   ],
+   [
+    "S17_v2",
+    6.0,
+    10.0
+   ]
+  ],
+  "note": "UPDATED (older teen kids): wide father+teens with printouts, close-up fingers on campus photo, father close-up listening; early wide flicker 0.3-0.6 skipped",
+  "old": "S17"
+ },
+ "18": {
+  "segments": [
+   [
+    "S18",
+    0.05,
+    1.75
+   ],
+   [
+    "S18",
+    3.0,
+    10.0
+   ]
+  ],
+  "note": "man studies car brochure (page morph 1.8-2.3 removed), table: passbook + fee papers, hand rests on car photo, draws fee papers closer, close-up of brochure left behind; built-in cuts at 3.0, 6.0, 7.96 -> jump from face (ends 1.75 before morph) straight to table shot at 3.0"
+ },
+ "19": {
+  "use": "S19a",
+  "in": 0.05,
+  "out": 10.0,
+  "note": "built-in montage: signs loan papers at bank (0-1.46), face at bank (-2.96), night calc under lamp (-4.96), office long day (-6.96), hands add receipt to stack then tilt up to tired face (-10); 7-10 flags = camera tilt, smooth"
+ },
+ "20": {
+  "use": "S20",
+  "in": 0.05,
+  "out": 10.0,
+  "note": "built-in cuts: father+grown kids with luggage (0-3.1), hug (3.1-5), kids turn & wave walking away (5-6), father waves (6-6.9), back view standing alone in crowd (6.9-10)"
+ },
+ "21": {
+  "use": "S21",
+  "in": 0.05,
+  "out": 10.0,
+  "note": "old man (70s) sits alone in wooden chair in courtyard, slow push-in; SUPER Years later over start"
+ },
+ "22": {
+  "use": "S22",
+  "in": 0.05,
+  "out": 10.0,
+  "note": "built-in cuts: old man opens cupboard, takes out framed family photo (0-4.75); over-shoulder close on photo of kids with their families (4.75-8.375); sets frame down on table (8.375-10); flags = hand motion, smooth"
+ },
+ "23": {
+  "use": "S23",
+  "in": 0.05,
+  "out": 10.0,
+  "note": "over-shoulder: old man holds framed photo of his parents, wipes dust off glass with palm, keeps looking; parents resemble Scene 9; no glitches"
+ },
+ "24": {
+  "use": "S24",
+  "in": 0.05,
+  "out": 10.0,
+  "note": "tracking behind old man along veranda, he touches the aged wall (callback to mother in 11); built-in cuts 7.375 close-up hand on wall, 8.96 profile with hand on wall"
+ },
+ "25A": {
+  "use": "S25x",
+  "in": 0.05,
+  "out": 6.0,
+  "note": "evening lane, three young men laughing, playfully pushing; no glitches"
+ },
+ "25B": {
+  "use": "S25B",
+  "in": 0.05,
+  "out": 6.0,
+  "note": "old man in chair watches off-screen, deep sigh, looks down, looks up again; no glitches"
+ },
+ "26": {
+  "use": "S26",
+  "in": 0.05,
+  "out": 10.0,
+  "note": "sunset courtyard, old man in chair, slow pull-back; final line here; no glitches"
+ }
+}

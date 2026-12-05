@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>बर्बाद-ए-शहादत — Screenplay</title>
+  <meta name="description" content="Screenplay draft for the poetry film बर्बाद-ए-शहादत by सूरज">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Tiro+Devanagari+Hindi&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --paper: #fffdf8;
+      --ink: #26211d;
+      --muted: #75695e;
+      --accent: #b5481e;
+      --then: #8a5a2b;
+      --then-bg: #f3e8d6;
+      --now: #2f5d7c;
+      --now-bg: #e4edf2;
+      --rule: #dccfbd;
+      --note-bg: #fff4d6;
+      --note-ink: #6b4b00;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #14110f; --paper: #1c1815; --ink: #ece4d8; --muted: #9c8f82;
+        --accent: #e0793f; --then: #e0a868; --then-bg: #2b2117; --now: #86b6d6;
+        --now-bg: #172229; --rule: #3a322b; --note-bg: #2e2612; --note-ink: #f1d28a;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #14110f; --paper: #1c1815; --ink: #ece4d8; --muted: #9c8f82;
+      --accent: #e0793f; --then: #e0a868; --then-bg: #2b2117; --now: #86b6d6;
+      --now-bg: #172229; --rule: #3a322b; --note-bg: #2e2612; --note-ink: #f1d28a;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "Courier Prime", "Courier New", monospace;
+      font-size: 15.5px; line-height: 1.6;
+    }
+    .hi { font-family: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif; }
+    main { max-width: 52rem; margin: 0 auto; padding: 3rem 16px 4rem; }
+
+    .cover {
+      background: var(--paper); border: 1px solid var(--rule);
+      padding: 3rem 1.5rem; text-align: center; margin-bottom: 2rem;
+    }
+    .cover h1 {
+      font-family: "Noto Serif Devanagari", serif; font-weight: 600;
+      font-size: clamp(2rem, 7vw, 2.8rem); margin: 0; line-height: 1.4;
+    }
+    .cover .sub { color: var(--muted); margin-top: .6rem; text-transform: uppercase; letter-spacing: .15em; font-size: .8rem; }
+    .cover .by { margin-top: 1.6rem; }
+    .cover .draft { margin-top: 1.6rem; color: var(--muted); font-size: .85rem; }
+
+    .box { background: var(--paper); border: 1px solid var(--rule); padding: 1.25rem 1.25rem; margin-bottom: 2rem; }
+    .box h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: .1em; margin: 0 0 .75rem; }
+    .box ul { margin: 0; padding-left: 1.2rem; }
+    .legend { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: .75rem; }
+    .chip { display: inline-block; padding: 0 .5rem; font-weight: 700; font-size: .8rem; letter-spacing: .08em; }
+    .chip.then { background: var(--then-bg); color: var(--then); }
+    .chip.now { background: var(--now-bg); color: var(--now); }
+    .chip.poet { background: var(--rule); color: var(--ink); }
+
+    .questions { background: var(--note-bg); color: var(--note-ink); border-color: transparent; }
+    .questions ol { margin: 0; padding-left: 1.3rem; }
+    .questions li + li { margin-top: .6rem; }
+
+    .scene { background: var(--paper); border: 1px solid var(--rule); margin-bottom: 1.75rem; }
+    .scene-head {
+      display: flex; justify-content: space-between; gap: 1rem; align-items: baseline;
+      padding: .7rem 1.25rem; border-bottom: 1px solid var(--rule);
+    }
+    .scene-head h3 { margin: 0; font-size: 1rem; text-transform: uppercase; letter-spacing: .06em; }
+    .scene-head .num { color: var(--accent); font-weight: 700; white-space: nowrap; }
+    .scene-body { padding: 1.1rem 1.25rem 1.3rem; }
+
+    .verse {
+      border-left: 3px solid var(--accent); padding: .35rem 0 .35rem 1rem; margin: 0 0 1.2rem;
+      font-size: 1.12rem; line-height: 1.85;
+    }
+    .verse .vo { font-family: "Courier Prime", monospace; font-size: .78rem; color: var(--muted); letter-spacing: .1em; display: block; }
+
+    .beat { margin: 0 0 1rem; }
+    .slug { font-weight: 700; text-transform: uppercase; display: block; margin-bottom: .2rem; }
+    .beat p { margin: 0 0 .5rem; }
+
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: .4rem 0 1rem; }
+    .side { padding: .85rem 1rem; }
+    .side.then { background: var(--then-bg); }
+    .side.now { background: var(--now-bg); }
+    .side .chip { margin-bottom: .45rem; }
+    .side.then .chip { background: transparent; padding: 0; }
+    .side.now .chip { background: transparent; padding: 0; }
+    .side p { margin: 0 0 .45rem; }
+    .side p:last-child { margin-bottom: 0; }
+
+    .dialogue { margin: .6rem 0 .6rem 12%; max-width: 32rem; }
+    .dialogue .who { display: block; text-transform: uppercase; font-weight: 700; margin-left: 20%; }
+    .dialogue .paren { display: block; margin-left: 12%; color: var(--muted); }
+    .dialogue .line { display: block; font-size: 1.08rem; }
+
+    .sfx { color: var(--muted); font-style: italic; }
+    .suggest { border-top: 1px dashed var(--rule); margin-top: .9rem; padding-top: .7rem; color: var(--muted); font-size: .9rem; }
+    .suggest b { color: var(--accent); }
+    .end { text-align: center; font-weight: 700; letter-spacing: .3em; margin: 2.5rem 0 0; }
+
+    @media (max-width: 640px) {
+      .split { grid-template-columns: 1fr; }
+      .dialogue { margin-left: 0; }
+      .dialogue .who { margin-left: 0; }
+      .dialogue .paren { margin-left: 0; }
+    }
+    @media print {
+      body { background: #fff; }
+      .box, .verse, .side, .dialogue, .beat, .scene-head { break-inside: avoid; }
+      .scene-head { break-after: avoid; }
+      main { padding-top: 0; }
+      .end { break-before: avoid; margin-top: 1rem; }
+      .scene-body > .beat:last-of-type { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <section class="cover">
+    <h1>बर्बाद-ए-शहादत</h1>
+    <div class="sub">A poetry film — screenplay draft</div>
+    <div class="by">A Film by Parth Joshi</div>
+    <div class="by" style="margin-top:.4rem">Story &amp; Words — Suraj Jani</div>
+    <div class="by" style="margin-top:.4rem">Screenplay &amp; Direction — Parth Joshi</div>
+    <div class="by" style="margin-top:.4rem">Original Score &amp; Soundscape — Parth Joshi</div>
+    <div class="draft">Draft 2 · 5 Dec 2026 · for writer's review</div>
+  </section>
+
+  <section class="box">
+    <h2>Concept</h2>
+    <p style="margin-top:0">A poet sits at his desk to write. Every time he looks out of the window, he sees what free India has turned into. Each line of the poem cuts between <b>then</b> (the revolutionaries who died for freedom) and <b>now</b> (what we did with it). The poem runs as voice-over over a deep, heavy bass track that builds slowly from the first frame to the last.</p>
+    <div class="legend">
+      <span class="chip poet">POET</span> the frame: desk, book, window
+      <span class="chip then">THEN</span> freedom struggle
+      <span class="chip now">NOW</span> today
+    </div>
+  </section>
+
+  <section class="box questions">
+    <h2>Questions for the writer</h2>
+    <ol>
+      <li><b>Scene 4 wording.</b> The poem reads <span class="hi">“फिर क्यों उन्हें माशूक़ से, मुल्क से ज़्यादा मोहब्बत नहीं थी?”</span> Should it be <span class="hi">“…माशूक़ से ज़्यादा मुल्क से मोहब्बत थी?”</span> The Bhagat Singh letter scene is about choosing the country over love.</li>
+      <li><b>Scene 8 vs Scene 9.</b> Your notes put the Hindu–Muslim riot vs Ashfaqulla Khan scene on the Ashfaq line. But that stanza is about <i>states divided by language</i>, and the next stanza (<span class="hi">“बढ़ती मज़हबी दूरियाँ”</span>) is about religion. I've kept the riot on the Ashfaq stanza as you asked and added a short language-agitation beat before it. Is that OK, or should the riot move to the last stanza?</li>
+      <li><b>The letter line.</b> <i>“Aisa nahi ki hume ishq likhna nahi aata, par waqt ki maang inqalaab hai.”</i> Is this your own line written for Bhagat Singh, or a quote? If it is presented as a real letter, we should be sure of the source.</li>
+      <li><b>Corrupt officer.</b> You described him as like the officer in <i>Gabbar</i>. I've written him as a character type only (fat, samosa, file with cash). Any casting or look references you want to add?</li>
+      <li><b>Title card tagline.</b> Proposed, in the same style as <i>Man Ek Marusthal</i>: <span class="hi">“आज़ादी के बाद… क्या यूँ ही बर्बाद होना था?”</span> with the English line <i>“They died for our freedom. Look what we did with it.”</i> Opening card proposed as <b>“A Hindi Literary Short Film”</b>. OK, or would you like different words?</li>
+    </ol>
+  </section>
+
+  <!-- SCENE 1 -->
+  <article class="scene">
+    <div class="scene-head"><h3>Opening — the window</h3><span class="num">SC 1</span></div>
+    <div class="scene-body">
+      <div class="beat">
+        <span class="slug">Black screen.</span>
+        <p class="sfx">A deep, heavy bass note rises out of silence and holds.</p>
+        <p><b>Opening card</b> (after about 2 seconds of black): <i>A Hindi</i> / <b>LITERARY SHORT FILM</b>, in the same gold-rule credit style as <i>Man Ek Marusthal</i>.</p>
+      </div>
+      <div class="beat">
+        <span class="slug">Int. Poet's room — night</span>
+        <p>A small room. A single table lamp. The POET sits at a wooden table, an open notebook in front of him, pen in hand. A window beside the table looks down on the street.</p>
+        <p>He looks at the blank page. Then his gaze drifts to the window.</p>
+        <p class="sfx">Credit overlay, top of frame: A FILM BY — PARTH JOSHI</p>
+      </div>
+      <div class="beat">
+        <span class="slug">Ext. Street below — POV through window</span>
+        <p>A POLICEMAN stands at a roadside stall. The VENDOR, without a word, slips folded notes into his hand. The policeman pockets it, takes something off the stall for free, and walks on. Routine. Nobody notices.</p>
+        <p class="sfx">Credit overlay, top of frame: ORIGINAL SCORE &amp; SOUNDSCAPE — PARTH JOSHI</p>
+      </div>
+      <div class="beat">
+        <span class="slug">Int. Poet's room — continuous</span>
+        <p>The Poet turns back to the page and begins to write. The voice-over starts softly, slowly, in his voice.</p>
+      </div>
+      <div class="verse hi">
+        <span class="vo">POET (V.O.)</span>
+        काँप जाते हैं होंठ अक्सर, वाक़िया बयाँ करते,<br>
+        जो काग़ज़ पर लिखना चाहूँ, अल्फ़ाज़ रूठ जाते हैं।
+      </div>
+      <p>He finishes the first line and <b>stops</b>. The pen hovers above the paper. His lips tremble. He cannot write further. The line itself is saying exactly what is happening to him.</p>
+      <div class="beat">
+        <span class="slug">Title card</span>
+        <p>Dip to black. Title card, 5 seconds: <span class="hi"><b>बर्बाद-ए-शहादत</b></span>, with the tagline below it (see question 5).</p>
+        <p class="sfx">Credit overlays on the first two shots of Scene 2, top of frame: BASED ON AN ORIGINAL STORY BY — SURAJ JANI, then SCREENPLAY &amp; DIRECTION — PARTH JOSHI</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- SCENE 2 -->
+  <article class="scene">
+    <div class="scene-head"><h3>Junoon vs. what came after</h3><span class="num">SC 2</span></div>
+    <div class="scene-body">
+      <p class="sfx">The bass picks up a slow pulse. The poetry continues in the background.</p>
+      <div class="verse hi">
+        <span class="vo">POET (V.O.)</span>
+        वो क्या जुनून रहा होगा उनका, जो आज़ाद होना था!
+      </div>
+      <div class="split">
+        <div class="side then">
+          <span class="chip then">THEN — on line 1</span>
+          <p>Montage of the freedom struggle. Young revolutionaries in rebellion against the British: pamphlets being printed in secret, a crowd marching with the tricolour, a British officer's lathi coming down.</p>
+          <p><b>Jallianwala Bagh:</b> the narrow entrance, soldiers lining up, the walls, the well. People running. Bullets.</p>
+        </div>
+        <div class="side now">
+          <span class="chip now">NOW — on line 2</span>
+          <p>Hard cut to today. Corruption everywhere: a clerk's open drawer waiting for cash, a "fee" without a receipt.</p>
+          <p>College students going down the wrong path: bunking, fighting, filming each other for likes, cheating, wasting the freedom they were handed.</p>
+        </div>
+      </div>
+      <div class="verse hi">
+        <span class="vo">POET (V.O.)</span>
+        आज़ादी के बाद क्या यूँ ही बर्बाद होना था?
+      </div>
+    </div>
+  </article>
+
+  <!-- SCENE 3 -->
+  <article class="scene">
+    <div class="scene-head"><h3>Intoxicated youth vs. Vande Mataram</h3><span class="num">SC 3</span></div>
+    <div class="scene-body">
+      <div class="verse hi">
+        <span class="vo">POET (V.O.)</span>
+        मतलब से भरी यह आज़ादी ही अगर अंजाम था,<br>
+        तो ख़ुदगर्ज़ी के साथ वे भी जी लेते,<br>
+        मर-मिटने का क्यों आग़ाज़ था?
+      </div>
+      <div class="split">
+        <div class="side now">
+          <span class="chip now">NOW</span>
+          <p>The decay continues. Young men drunk and high, sprawled wherever they fell: on a footpath, a park bench, the back seat of a car with the door open. Empty bottles, a crushed foil. They have no idea where they are.</p>
+        </div>
+        <div class="side then">
+          <span class="chip then">THEN</span>
+          <p>Int. British jail cell. An old REVOLUTIONARY, chained, is being beaten by guards. Blood at his mouth. With every blow he keeps saying it, louder each time:</p>
+          <div class="dialogue">
+            <span class="who">Revolutionary</span>
+            <span class="line hi">वन्दे मातरम्… वन्दे मातरम्!</span>
+          </div>
+          <p>He does not stop.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- SCENE 4 -->
+  <article class="scene">
+    <div class="scene-head"><h3>The letter — Bhagat Singh leaves home</h3><span class="num">SC 4</span></div>
+    <div class="scene-body">
+      <div class="beat">
+        <span class="slug">Int. Poet's room</span>
+        <p>Back to the frame. The Poet is still at the desk, trying to write. His eyes go to the window again, and to everything wrong beyond it.</p>
+      </div>
+      <div class="verse hi">
+        <span class="vo">POET (V.O.)</span>
+        वक़्त और उम्र आशिक़ी की तो उनकी भी थी,<br>
+        फिर क्यों उन्हें माशूक़ से, मुल्क से ज़्यादा मोहब्बत नहीं थी?
+      </div>
+      <div class="split">
+        <div class="side then">
+          <span class="chip then">THEN</span>
+          <p>BHAGAT SINGH, SUKHDEV and RAJGURU, young men with their whole lives ahead of them.</p>
+          <p>Int. Bhagat Singh's home — night. Wedding preparations are under way for Bhagat Singh. Alone, by lamplight, he writes a letter to the girl he was to marry.</p>
+          <p>Insert — the letter, in his hand:</p>
+          <div class="dialogue">
+            <span class="who">Bhagat Singh (V.O.)</span>
+            <span class="line hi">“ऐसा नहीं कि हमें इश्क़ लिखना नहीं आता,<br>पर वक़्त की माँग इंक़लाब है।”</span>
+          </div>
+          <p>He folds the letter, leaves it, and walks out of the house into the dark.</p>
+          <p>Later: his FIANCÉE reads the letter. Close-up of her face as she breaks into tears.</p>
+        </div>
+        <div class="side now">
+          <span class="chip now">NOW (optional)</span>
+          <p>No "now" image is set for this stanza. It can stay entirely in the past, so the letter and her tears get the full weight of the scene.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- SCENE 5 -->
+  <article class="scene">
+    <div class="scene-head"><h3>Club dance floor vs. the ice slab</h3><span class="num">SC 5</span></div>
+    <div class="scene-body">
+      <div class="verse hi">
+        <span class="vo">POET (V.O.)</span>
+        जवानी का जोश और हमसफ़र की बाँहों की गर्मी तो उनके भी नसीब थी,<br>
+        फिर क्यों अफ़सरों के कोड़े और बर्फ़ की ठंडी सिल्ली उन्हें ज़्यादा अज़ीज़ थी?
+      </div>
+      <div class="split">
+        <div class="side now">
+          <span class="chip now">NOW — "बाँहों की गर्मी"</span>
+          <p>Int. Club / pub — night. Strobe lights, loud music. Young modern couples dancing to the beat, wrapped in each other's arms, carefree, lost in the moment.</p>
+        </div>
+        <div class="side then">
+          <span class="chip then">THEN — "कोड़े और बर्फ़ की सिल्ली"</span>
+          <p>Int. British jail. A young revolutionary is forced to lie face-down on a slab of ice. A British officer raises a whip and brings it down on his back, again and again.</p>
+          <p class="sfx">The club music cuts out on each crack of the whip.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- SCENE 6 -->
+  <article class="scene">
+    <div class="scene-head"><h3>The fat officer vs. the hunger strike</h3><span class="num">SC 6</span></div>
+    <div class="scene-body">
+      <div class="verse hi">
+        <span class="vo">POET (V.O.)</span>
+        आज़ादी का मतलब अगर घूस खाकर ही पेट फुलाना था,<br>
+        फिर क्यों? दिनों भूख से तड़पकर भगत को रहना था?
+      </div>
+      <div class="split">
+        <div class="side now">
+          <span class="chip now">NOW — "घूस खाकर पेट फुलाना"</span>
+          <p>Int. Government office. A fat POLICE OFFICER sits behind his desk eating samosas, chutney on his fingers. A man places a file on the desk and slides it across. Inside: cash. Without looking up, the officer takes the notes and stuffs them into his pocket. He takes another bite.</p>
+        </div>
+        <div class="side then">
+          <span class="chip then">THEN — "भूख से तड़पकर"</span>
+          <p>Int. Jail. BHAGAT SINGH on his hunger strike to the death. Day after day: the untouched plate pushed back, his body thinner, his face hollow, his eyes still burning.</p>
+        </div>
+      </div>
+      <p class="suggest"><b>Suggested match cut:</b> the officer's hand bringing a samosa to his mouth → Bhagat Singh's hand pushing the plate away.</p>
+    </div>
+  </article>
+
+  <!-- SCENE 7 -->
+  <article class="scene">
+    <div class="scene-head"><h3>Bismil — a hundred births</h3><span class="num">SC 7</span></div>
+    <div class="scene-body">
+      <div class="verse hi">
+        <span class="vo">POET (V.O.)</span>
+        देख यह हालत-ए-आज़ादी, बिस्मिल न सह पाते,<br>
+        सौ जन्म लेकर शहीदी का जज़्बा शायद फिर न रख पाते।
+      </div>
+      <div class="split">
+        <div class="side then">
+          <span class="chip then">THEN</span>
+          <p>RAM PRASAD BISMIL. Calm, resolute, facing death. He speaks:</p>
+          <div class="dialogue">
+            <span class="who">Bismil</span>
+            <span class="line hi">मैं सौ बार जन्म लेना माँगता हूँ, ताकि सौ बार इस देश के लिए क़ुर्बान हो सकूँ।</span>
+          </div>
+        </div>
+        <div class="side now">
+          <span class="chip now">NOW</span>
+          <p>Bismil's words play over the "now" images from the earlier scenes. Then he falls silent, as if he has seen today's India.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- SCENE 8 -->
+  <article class="scene">
+    <div class="scene-head"><h3>Ashfaq — riot vs. unity</h3><span class="num">SC 8</span></div>
+    <div class="scene-body">
+      <div class="verse hi">
+        <span class="vo">POET (V.O.)</span>
+        भाषा के नाम राज्यों का बँटवारा देख अशफ़ाक़ आज रो देता,<br>
+        “हिन्दी है हम, वतन हिन्दुस्तान हमारा” — यह कलमा वो शायद खो देता।
+      </div>
+      <div class="split">
+        <div class="side now">
+          <span class="chip now">NOW</span>
+          <p><i>(Added beat, see question 2.)</i> A brief flash of a language agitation: placards, a defaced signboard, people shouting over which language belongs to whom.</p>
+          <p>Then today's Hindu–Muslim riot. A burning street, stones flying, mobs facing each other.</p>
+        </div>
+        <div class="side then">
+          <span class="chip then">THEN</span>
+          <p>ASHFAQULLA KHAN in a communal clash of his own time. He steps between the two mobs, arms out, and stops them:</p>
+          <div class="dialogue">
+            <span class="who">Ashfaqulla Khan</span>
+            <span class="line hi">मज़हब नहीं सिखाता आपस में बैर रखना,<br>हिन्दी हैं हम, वतन है हिन्दोस्ताँ हमारा।</span>
+          </div>
+          <p>Slowly, the raised hands come down.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- SCENE 9 -->
+  <article class="scene">
+    <div class="scene-head"><h3>Finale — the broken pen</h3><span class="num">SC 9</span></div>
+    <div class="scene-body">
+      <div class="beat">
+        <span class="slug">Ext. Sky — night</span>
+        <p>Among the stars, the souls of BHAGAT SINGH, RAM PRASAD BISMIL, ASHFAQULLA KHAN and other freedom fighters appear. They look down, straight at the Poet through his window. They are weeping.</p>
+      </div>
+      <div class="verse hi">
+        <span class="vo">POET (V.O.)</span>
+        बढ़ती मज़हबी दूरियों को देख, रूहें भी उनकी तड़पती होंगी,<br>
+        क्या यही सोचकर सरफ़रोशी की तमन्ना दिल में जगाई होगी????
+      </div>
+      <div class="beat">
+        <span class="slug">Int. Poet's room — continuous</span>
+        <p>The Poet writes the last line. The bass swells to its peak.</p>
+        <p>He presses the pen down to make the final question mark: a hard hook, then the dot struck like a judge's gavel.</p>
+        <p>In anger, he presses until the nib <b>snaps</b>.</p>
+        <p class="sfx">Crack. The music cuts to silence.</p>
+        <p>Close on the page: the poem, the broken nib, the ink spreading from the last question mark.</p>
+      </div>
+      <div class="beat">
+        <span class="slug">End credits — same sequence as <i>Man Ek Marusthal</i></span>
+        <p>1 second of black, then each card fades in and out on warm black with gold rules:</p>
+        <ol style="margin:.3rem 0 0;padding-left:1.4rem">
+          <li>Title card, 8 seconds: <span class="hi"><b>बर्बाद-ए-शहादत</b></span> + tagline</li>
+          <li>SCREENPLAY &amp; DIRECTION — PARTH JOSHI</li>
+          <li>STORY &amp; WORDS — SURAJ JANI</li>
+          <li>ORIGINAL SCORE &amp; SOUNDSCAPE — PARTH JOSHI</li>
+          <li>A FILM BY — PARTH JOSHI</li>
+          <li>THE END</li>
+        </ol>
+      </div>
+      <p class="end">FADE OUT.</p>
+    </div>
+  </article>
+
+</main>
+</body>
+</html>

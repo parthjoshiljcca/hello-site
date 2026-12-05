@@ -1,0 +1,11 @@
+@font-face{font-family:Guj;src:url('../fonts/NotoSerifGujarati_wght.ttf')}
+@font-face{font-family:Dev;src:url('../fonts/NotoSerifDevanagari-Regular.ttf');font-weight:400}
+@font-face{font-family:Dev;src:url('../fonts/NotoSerifDevanagari-ExtraBold.ttf');font-weight:800}
+@font-face{font-family:Corm;src:url('../fonts/CormorantGaramond_wght.ttf')}
+html,body{margin:0;width:1920px;height:1080px;background:#000;color:#ece6da;overflow:hidden}
+.c{width:1920px;height:1080px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.guj{font-family:Guj;font-weight:400}
+.en{font-family:Corm;font-weight:500;letter-spacing:.28em;text-transform:uppercase}
+.role{font-size:24px;color:#b9b2a5;margin-bottom:14px}
+.name{font-size:44px;letter-spacing:.22em;margin-bottom:58px}
+.dev{font-family:Dev;font-weight:400}

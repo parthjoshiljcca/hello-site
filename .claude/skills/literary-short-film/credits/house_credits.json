@@ -1,0 +1,24 @@
+{
+  "_note": "House credit sequence used in 'Man Ek Marusthal' (released 5 Dec 2026). Reuse for every film unless told otherwise. Render each entry with: node render.js '<spec json>' out/<id>. dur is seconds at 24 fps. black:true = full-frame card on warm black; bar:true = small transparent overlay at top of a shot; neither = transparent centred overlay.",
+  "opening": [
+    {"id": "t_lit",   "black": true, "dur": 4.5, "role": "A Gujarati", "name": "Musical Literary Short Film", "_place": "after 2.16 s of black, before shot 1"},
+    {"id": "b_cr1",   "bar": true,   "dur": 4.0, "role": "A Film by", "name": "Parth Joshi", "_place": "shot 1 start + 1.0 s"},
+    {"id": "b_music", "bar": true,   "dur": 4.0, "role": "Original Score & Soundscape", "name": "Parth Joshi", "_place": "shot 2 start + 1.5 s"},
+    {"id": "b_cr2",   "bar": true,   "dur": 4.0, "role": "Based on an original story by", "name": "Suraj Jani", "_place": "first shot after title card + 1.0 s"},
+    {"id": "b_cr3",   "bar": true,   "dur": 4.0, "role": "Screenplay & Direction", "name": "Parth Joshi", "_place": "next shot + 1.0 s"}
+  ],
+  "title_card": {"template": "cards/title3.html", "dur_opening": 5.0, "dur_end": 8.0, "fade_in_end": 1.5,
+                 "content": "film title (big, native script) + native tagline + English italic tagline"},
+  "ending": [
+    {"id": "black2",   "black_only": true, "dur": 1.0},
+    {"id": "ENDTITLE", "card": "title_card", "dur": 8.0},
+    {"id": "e_screen", "black": true, "dur": 3.8, "role": "Screenplay & Direction", "name": "Parth Joshi"},
+    {"id": "e_story",  "black": true, "dur": 3.8, "role": "Story & Words", "name": "Suraj Jani"},
+    {"id": "e_music",  "black": true, "dur": 3.8, "role": "Original Score & Soundscape", "name": "Parth Joshi"},
+    {"id": "e_film",   "black": true, "dur": 3.8, "role": "A Film by", "name": "Parth Joshi"},
+    {"id": "e_end",    "black": true, "dur": 4.0, "name": "The End"}
+  ],
+  "optional_crew_card": {"template": "cards/crew.html", "rows": [["DOP","Parth Joshi"],["Editing","Parth Joshi"],["Sound Design","Parth Joshi"],["DI & Color","Parth Joshi"],["Production","Parth Joshi Creations"]]},
+  "promo_ticket_credits": [["Story & Words","Suraj Jani"],["Screenplay & Direction","Parth Joshi"],["Original Score & Soundscape","Parth Joshi"]],
+  "release_slot": "11:11 AM on the Parth Joshi YouTube channel"
+}
