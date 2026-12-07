@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel – Exam Calling</title>
+  <meta name="theme-color" content="#14213d">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- login -->
+  <section id="loginView" class="wrap hidden">
+    <form id="loginForm" class="card login stack">
+      <h2>Panel login</h2>
+      <p class="muted small">Examiner apna panel chuniye aur PIN daaliye.</p>
+      <label>Panel
+        <select id="loginPanel"></select>
+      </label>
+      <label>PIN
+        <input id="loginPin" type="password" inputmode="numeric" autocomplete="current-password" required>
+      </label>
+      <p id="loginErr" class="small" style="color:var(--bad)"></p>
+      <button class="primary" style="width:100%">Login</button>
+    </form>
+  </section>
+
+  <!-- main -->
+  <section id="mainView" class="hidden">
+    <header class="topbar">
+      <div class="wrap">
+        <h1 id="hdrTitle">Panel</h1>
+        <span id="hdrLab" class="small"></span>
+        <span class="grow"></span>
+        <select id="sessionSel" aria-label="Date and slot"></select>
+        <span class="small"><span id="connDot" class="dot"></span><span id="connTxt">…</span></span>
+        <button id="logoutBtn" class="ghost" style="color:#fff">Logout</button>
+      </div>
+    </header>
+    <div id="warnBanner" class="banner hidden"></div>
+
+    <main class="wrap stack">
+      <div class="card now">
+        <div>
+          <div class="muted small">ABHI CALL KIYA (NOW CALLING)</div>
+          <div id="curSeat" class="seat">—</div>
+          <div id="curName" class="name muted">Koi call nahi hua</div>
+          <div id="curMeta" class="small muted"></div>
+        </div>
+        <div class="actions">
+          <button id="recallBtn" class="ghost">🔁 Recall</button>
+          <button id="absentNextBtn" class="warn">Absent &amp; Next</button>
+          <button id="nextBtn" class="primary big">Call Next ▶</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="stats" id="stats"></div>
+        <span class="grow"></span>
+        <button id="csvBtn" class="ghost">⬇ Attendance CSV</button>
+      </div>
+
+      <div class="card" style="padding:.4rem .6rem">
+        <table>
+          <thead><tr><th>#</th><th>Seat</th><th>Name</th><th>Status</th><th class="hide-sm" title="Phone alert ready">📱</th><th></th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <p class="small muted">"Call Next" dabane par pichhla student apne aap <b>Done</b> ho jayega. Absent student ko baad me row ke "Call" se dobara bula sakte hain.
+        Ye queue isi device ke browser me save hai, isliye panel ko isi device se chalaaiye.</p>
+    </main>
+  </section>
+
+  <script src="js/common.js"></script>
+  <script src="js/panel.js"></script>
+</body>
+</html>

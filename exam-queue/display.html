@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Now Calling – Display</title>
+  <link rel="icon" href="icons/icon-192.png">
+  <style>
+    :root { --bg: #0b1220; --card: #131d33; --line: #22304f; --ink: #f1f5ff; --muted: #93a3c4; --call: #fbbf24; --ok: #4ade80; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink);
+      display: flex; flex-direction: column; overflow: hidden; }
+    header { display: flex; align-items: center; gap: 2vw; padding: 1.2vh 2vw; border-bottom: 1px solid var(--line); }
+    header h1 { margin: 0; font-size: 2.2vw; }
+    header .sub { color: var(--muted); font-size: 1.15vw; }
+    .grow { flex: 1; }
+    #clock { font-size: 2.6vw; font-weight: 700; font-variant-numeric: tabular-nums; }
+    #grid { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: 1fr 1fr; gap: 1.2vw; padding: 1.2vw 2vw; min-height: 0; }
+    .p { grid-column: span 2; background: var(--card); border: 2px solid var(--line); border-radius: 1.2vw; padding: 1.2vw 1.5vw;
+      display: flex; flex-direction: column; min-height: 0; transition: border-color .3s, box-shadow .3s; }
+    .p:nth-child(4) { grid-column: 2 / span 2; } .p:nth-child(5) { grid-column: 4 / span 2; }
+    .p.flash { border-color: var(--call); box-shadow: 0 0 2.5vw rgba(251,191,36,.55); animation: pulse 1s 6; }
+    @keyframes pulse { 50% { box-shadow: 0 0 .5vw rgba(251,191,36,.2); } }
+    .p .hd { display: flex; align-items: baseline; gap: .8vw; }
+    .p .pn { font-size: 2.1vw; font-weight: 800; }
+    .p .lab { font-size: 1.3vw; color: var(--muted); }
+    .p .lbl { margin-top: 1vh; font-size: 1vw; letter-spacing: .12em; color: var(--muted); }
+    .p .seat { font-size: 6vw; font-weight: 900; color: var(--call); line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .p .name { font-size: 1.5vw; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .p .next { margin-top: auto; font-size: 1.25vw; color: var(--muted); }
+    .p .next b { color: var(--ink); margin-right: .8vw; font-variant-numeric: tabular-nums; }
+    .bar { height: .7vh; background: var(--line); border-radius: 1vh; margin-top: 1vh; overflow: hidden; }
+    .bar i { display: block; height: 100%; background: var(--ok); width: 0; transition: width .5s; }
+    .p .prog { font-size: 1vw; color: var(--muted); margin-top: .4vh; }
+    .p.stale { opacity: .55; }
+    .p .warn { color: #f87171; font-size: 1vw; }
+    footer { display: flex; align-items: center; gap: 2vw; padding: 1vh 2vw; border-top: 1px solid var(--line); font-size: 1.3vw; color: var(--muted); }
+    footer #qr { background: #fff; padding: .4vw; border-radius: .6vw; width: 7.5vw; height: 7.5vw; }
+    footer #qr svg { width: 100%; height: 100%; display: block; }
+    footer b { color: var(--ink); }
+    #announce { position: fixed; inset: 0; background: rgba(5,10,20,.92); display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; z-index: 10; }
+    #announce .t { font-size: 2.4vw; color: var(--muted); letter-spacing: .2em; }
+    #announce .s { font-size: 13vw; font-weight: 900; color: var(--call); line-height: 1; font-variant-numeric: tabular-nums; }
+    #announce .n { font-size: 3.4vw; font-weight: 700; margin-top: 1vh; }
+    #announce .w { font-size: 4vw; margin-top: 3vh; background: var(--call); color: #111; padding: 1vh 3vw; border-radius: 1vw; font-weight: 800; }
+    #start { position: fixed; inset: 0; z-index: 20; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3vh; text-align: center; }
+    #start button { font-size: 2.5vw; padding: 1.5vh 4vw; border-radius: 1vw; border: 0; background: var(--call); color: #111; font-weight: 800; cursor: pointer; }
+    #start p { color: var(--muted); font-size: 1.4vw; max-width: 60vw; }
+    #tools { position: fixed; right: 1vw; bottom: 1vh; display: flex; gap: .5vw; opacity: .25; z-index: 5; }
+    #tools:hover, #tools:focus-within { opacity: 1; }
+    #tools select, #tools button { font-size: .9vw; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: .4vw; padding: .3vw .6vw; }
+    .hidden { display: none !important; }
+    #conn { font-size: 1vw; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Now Calling · Project Presentation</h1>
+      <div class="sub" id="sub"></div>
+    </div>
+    <div class="grow"></div>
+    <div id="conn">…</div>
+    <div id="clock"></div>
+  </header>
+
+  <main id="grid"></main>
+
+  <footer>
+    <div id="qr"></div>
+    <div>
+      <div>📱 <b>Scan karke apna Seat No. daaliye</b> – baari aane par phone par alarm bajega.</div>
+      <div id="url" style="font-size:1.1vw"></div>
+    </div>
+    <div class="grow"></div>
+    <div>Waiting area: <b id="room"></b></div>
+  </footer>
+
+  <div id="announce" class="hidden">
+    <div class="t">NOW CALLING · SEAT NO.</div>
+    <div class="s" id="aSeat"></div>
+    <div class="n" id="aName"></div>
+    <div class="w" id="aWhere"></div>
+  </div>
+
+  <div id="start">
+    <div style="font-size:3vw;font-weight:800">Exam Calling Display</div>
+    <button id="startBtn" autofocus>▶ Start Display</button>
+    <p>Sound aur announcement chalu karne ke liye ek baar Start dabaiye (TV remote ka OK button bhi chalega).</p>
+  </div>
+
+  <div id="tools">
+    <select id="sessionSel" aria-label="Date and slot"></select>
+    <select id="langSel" aria-label="Announcement language">
+      <option value="both">English + हिन्दी</option>
+      <option value="en">English only</option>
+      <option value="hi">हिन्दी only</option>
+      <option value="off">No voice (sirf chime)</option>
+    </select>
+    <button id="testBtn">🔊 Test</button>
+    <button id="fsBtn">⛶ Fullscreen</button>
+  </div>
+
+  <script src="js/vendor/qrcode.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/display.js"></script>
+</body>
+</html>

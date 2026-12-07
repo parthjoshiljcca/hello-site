@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Exam Calling – Meri Baari</title>
+  <meta name="theme-color" content="#1d4ed8">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app stack">
+    <div class="row">
+      <div class="grow">
+        <div style="font-weight:800">Exam Calling</div>
+        <div class="small muted">LJCCA · BCA Sem 7 Project Presentation</div>
+      </div>
+      <span class="small"><span id="connDot" class="dot"></span><span id="connTxt"></span></span>
+    </div>
+
+    <!-- step 1: seat number -->
+    <form id="seatForm" class="card stack hidden">
+      <h2 style="margin:0">Apna Seat No. daaliye</h2>
+      <input id="seatIn" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="e.g. 0181" autocomplete="off"
+        style="font-size:2rem;text-align:center;letter-spacing:.2em" required>
+      <p id="seatErr" class="small" style="color:var(--bad);margin:0"></p>
+      <button class="primary" style="width:100%">Aage badhein</button>
+    </form>
+
+    <!-- step 2: status -->
+    <div id="mainView" class="stack hidden">
+      <div id="statusCard" class="card hero status-wait">
+        <div id="stTitle" class="muted">…</div>
+        <div id="stBig" class="big"></div>
+        <div id="stSub"></div>
+      </div>
+
+      <div id="alertCard" class="card stack">
+        <div class="row">
+          <div class="grow"><b>Phone alert</b><div id="alertTxt" class="small muted">Baari aane par phone bajega aur vibrate karega.</div></div>
+          <button id="alertBtn" class="primary">🔔 Alert chalu karein</button>
+        </div>
+        <div id="iosHint" class="small banner info hidden" style="border-radius:10px">
+          iPhone par notification ke liye: niche <b>Share</b> ⬆ dabaiye → <b>Add to Home Screen</b>, phir Home Screen se app kholiye aur alert chalu kijiye.
+        </div>
+      </div>
+
+      <div class="card kv" id="info"></div>
+      <p class="small muted">Tip: Ye page khula rakhiye ya alert chalu kijiye. Volume up rakhiye. Room 17 ke TV par bhi number dikhega.</p>
+      <button id="changeBtn" class="ghost">Seat No. badlein</button>
+    </div>
+  </div>
+
+  <div id="alarm" class="alarm hidden">
+    <h1>🔔 AAPKI BAARI!</h1>
+    <div id="alarmSeat" style="font-size:1.4rem"></div>
+    <div id="alarmWhere" class="where"></div>
+    <button id="ackBtn">OK, aa raha/rahi hoon</button>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/student.js"></script>
+</body>
+</html>
