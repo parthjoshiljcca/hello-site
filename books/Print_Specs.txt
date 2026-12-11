@@ -16,7 +16,7 @@ the paper they use. If it differs from 0.16 in, the cover is resized.
 
 E-BOOK
 Cover ................ 1800 x 2700 px (6 x 9 in @ 300 dpi)
-eBook PDF ............ front cover + 63 pages + back cover, colour stills (no blank print pages)
+eBook PDF ............ front cover + 63 pages + back cover (no blank print pages)
 
 TO FILL AFTER ISBN
 Copyright page: ISBN (print) / ISBN (e-book)
