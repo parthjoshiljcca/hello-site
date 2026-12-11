@@ -3,20 +3,20 @@ Poem: Suraj Jani | Screenplay: Parth Joshi | First edition 2026
 
 PRINT
 Trim size ............ 6 x 9 in (152 x 229 mm)
-Interior ............. 32 pages, black & white, no bleed, fonts embedded
+Interior ............. 44 pages, black & white, no bleed, fonts embedded
 Paper (assumed) ...... 70-80 gsm cream/white, ~0.0025 in per page
-Spine width .......... 0.08 in (too thin for spine text)
-Full cover ........... 12.33 x 9.25 in incl. 0.125 in bleed on all sides
-                       = back 6 in + spine 0.08 in + front 6 in + bleed
-Cover resolution ..... 3700 x 2775 px, 300 dpi
+Spine width .......... 0.11 in (too thin for spine text)
+Full cover ........... 12.36 x 9.25 in incl. 0.125 in bleed on all sides
+                       = back 6 in + spine 0.11 in + front 6 in + bleed
+Cover resolution ..... 3709 x 2775 px, 300 dpi
 Barcode area ......... white box 2 x 1.2 in, back cover bottom right
 
 NOTE: Printers (Notion Press, Pothi, KDP) give their own spine width for
-the paper they use. If it differs from 0.08 in, the cover is resized.
+the paper they use. If it differs from 0.11 in, the cover is resized.
 
 E-BOOK
 Cover ................ 1800 x 2700 px (6 x 9 in @ 300 dpi)
-eBook PDF ............ cover + 30 pages (no blank print pages)
+eBook PDF ............ cover + 41 pages, colour stills (no blank print pages)
 
 TO FILL AFTER ISBN
 Copyright page: ISBN (print) / ISBN (e-book)
