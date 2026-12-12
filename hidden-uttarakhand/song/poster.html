@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<title>Bagadwal ki Bansuri artwork</title>
+<style>
+  @font-face { font-family: Deva; font-weight: 600; src: url(../print/fonts/NotoSerifDevanagari-600.ttf); }
+  @font-face { font-family: Tiro; src: url(../fonts/TiroDevanagariHindi.ttf); }
+  @font-face { font-family: Cinzel; font-weight: 600; src: url(../print/fonts/Cinzel-600.ttf); }
+  @font-face { font-family: Cinzel; font-weight: 400; src: url(../print/fonts/Cinzel-400.ttf); }
+  @font-face { font-family: Corm; font-style: italic; src: url(../fonts/Cormorant-Italic.ttf); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #000; overflow: hidden; position: relative; }
+  .bg { position: absolute; inset: 0; background-repeat: no-repeat; }
+  .veil { position: absolute; inset: 0; }
+  .grain { position: absolute; inset: 0; opacity: .07; mix-blend-mode: overlay;
+           background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+  .gold { background: linear-gradient(180deg, #fff6d8 0%, #f6d27a 28%, #e0a63a 55%, #b8781c 78%, #f3c868 100%);
+          -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .shadow { filter: drop-shadow(0 .06em .12em rgba(0,0,0,.85)) drop-shadow(0 0 .35em rgba(255,190,90,.25)); }
+  .title { position: absolute; text-align: center; font-family: Deva; font-weight: 600; line-height: 1.02; }
+  .title .w1, .title .w3 { display: block; line-height: 1.45; padding-top: .08em; margin: -.24em 0; }
+  .title .w2 { display: block; font-size: .42em; line-height: 1.5; padding-top: .1em; margin: -.1em 0 -.12em; }
+  .flute { display: block; margin: -.02em auto 0; }
+  .tag { position: absolute; text-align: center; color: #e8edf8; font-family: Tiro; text-shadow: 0 .08em .3em rgba(0,0,0,.95); }
+  .tag i { display: block; font: italic .72em Corm; color: #c9d4ea; letter-spacing: .04em; margin-top: .25em; }
+  .kicker { position: absolute; text-align: center; font-family: Cinzel; font-weight: 600; letter-spacing: .3em; color: #dfe6f3; text-shadow: 0 .08em .3em rgba(0,0,0,.95); }
+  .kicker i { display: block; font: italic .8em Corm; letter-spacing: .06em; color: #f2c25a; margin-top: .2em; }
+  .sub { position: absolute; text-align: center; font-family: Tiro; color: #f2c25a; line-height: 1.5; text-shadow: 0 .08em .3em rgba(0,0,0,.95); }
+  .rule { display: flex; align-items: center; justify-content: center; gap: .6em; }
+  .rule span { height: .06em; width: 4em; background: linear-gradient(90deg, transparent, #e8b54a, transparent); }
+  .rule b { width: .35em; height: .35em; transform: rotate(45deg); border: .06em solid #e8b54a; }
+  .credit { position: absolute; text-align: center; font-family: Cinzel; color: #f3ead5; text-shadow: 0 .08em .35em rgba(0,0,0,.95); }
+  .credit .k { font-weight: 400; letter-spacing: .32em; color: #c9d4ea; }
+  .credit .n { font-weight: 600; letter-spacing: .2em; margin-top: .3em; }
+  .credit .n.gold { color: transparent; }
+  .story { position: absolute; font-family: Cinzel; font-weight: 400; color: #dfe6f3; letter-spacing: .12em; line-height: 1.6; text-shadow: 0 .08em .3em rgba(0,0,0,.95); }
+  .story em { font-style: normal; color: #f2c25a; font-weight: 600; }
+</style></head>
+<body>
+  <div class="bg" id="bg"></div><div class="veil" id="veil"></div><div class="grain"></div>
+  <div class="tag" id="tag">कुछ धुनें… कभी सुनी नहीं जानी चाहिए।<i>Some melodies should never be heard.</i></div>
+  <div class="title" id="title">
+    <span class="w1 gold shadow">बगड़वाल</span>
+    <span class="w2 gold shadow">की</span>
+    <svg class="flute" id="flute" viewBox="0 0 1000 120" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="bam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1cf8c"/><stop offset=".45" stop-color="#c98d45"/><stop offset="1" stop-color="#6e4219"/></linearGradient>
+        <linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".12" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <mask id="m"><rect width="1000" height="120" fill="url(#fade)"/></mask></defs>
+      <g mask="url(#m)"><rect x="20" y="26" width="900" height="22" rx="11" fill="url(#bam)"/>
+        <g fill="#2a1608"><circle cx="300" cy="37" r="5"/><circle cx="360" cy="37" r="5"/><circle cx="420" cy="37" r="5"/><circle cx="480" cy="37" r="5"/><circle cx="540" cy="37" r="5"/><circle cx="600" cy="37" r="5"/><ellipse cx="150" cy="37" rx="7" ry="5"/></g>
+        <g fill="#3b230c" opacity=".8"><rect x="230" y="26" width="6" height="22"/><rect x="690" y="26" width="6" height="22"/><rect x="820" y="26" width="10" height="22"/></g>
+        <rect x="20" y="29" width="900" height="4" rx="2" fill="#fff3d0" opacity=".5"/></g>
+      <path d="M840 48 L840 64" stroke="#c9a45a" stroke-width="2.5"/><circle cx="840" cy="70" r="5.5" fill="#d8b25a"/>
+      <path d="M836 76 L828 116 M840 76 L840 118 M844 76 L852 116 M838 76 L834 117 M842 76 L846 117" stroke="#9c2b2b" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+    <span class="w3 gold shadow">बाँसुरी</span>
+  </div>
+  <div class="kicker" id="kicker">A HIMALAYAN FOLK LEGEND<i>a melody that echoed forever</i></div>
+  <div class="sub" id="sub">एक धुन… जिसने खैट पर्वत को जगा दिया</div>
+  <div class="story" id="story">The legend of<br><em>Jeetu Bagadwal</em><br>and the Aanchharis<br>of <em>Khait Parvat</em></div>
+  <div class="credit" id="credit"><div class="k">HIDDEN UTTARAKHAND · TITLE SONG</div><div class="n">PARTH D. JOSHI</div></div>
+<script>
+  const q = new URLSearchParams(location.search), mode = q.get('mode') || 'square';
+  const L = {
+    // Spotify / streaming cover: Jeetu and the Aanchhari under the moon
+    square: { w: 3000, h: 3000, img: 'art/jeetu-aanchhari-moon.png', crop: [300, 0, 941], veil: 'linear-gradient(180deg, rgba(4,8,20,.55) 0%, transparent 22%, transparent 48%, rgba(4,8,20,.75) 70%, rgba(3,6,14,.97) 100%)',
+      tag: { top: 120, size: 92 }, title: { bottom: 520, size: 330 }, sub: null, story: null, credit: { bottom: 150, size: 70 } },
+    // YouTube thumbnail: the Aanchhari watching, Jeetu small on his rock across the valley
+    thumb: { w: 1920, h: 1080, img: 'art/aanchhari-watching-jeetu.png', crop: [0, 0, 1672, 941], veil: 'linear-gradient(90deg, rgba(4,8,20,.15) 0%, rgba(4,8,20,.45) 30%, rgba(4,8,20,.35) 48%, transparent 62%), linear-gradient(180deg, transparent 55%, rgba(3,6,14,.8) 100%)',
+      tag: null, kicker: { left: 140, width: 900, top: 150, size: 40 }, title: { left: 140, width: 900, top: 285, size: 205 }, sub: { left: 140, width: 900, top: 935, size: 46 }, story: null, credit: null },
+    // Shorts / Reels / Story poster: the Aanchhari on the cliff above the clouds
+    tall: { w: 1080, h: 1920, img: 'art/aanchhari-cliff.png', crop: [800, 0, 529], veil: 'linear-gradient(180deg, rgba(4,8,20,.75) 0%, rgba(4,8,20,.15) 18%, transparent 30%, transparent 46%, rgba(4,8,20,.7) 64%, rgba(3,6,14,.97) 100%)',
+      tag: { top: 110, size: 46 }, title: { bottom: 430, size: 168 }, sub: { bottom: 330, size: 40 }, story: null, credit: { bottom: 110, size: 34 } },
+  }[mode];
+  document.body.style.width = L.w + 'px'; document.body.style.height = L.h + 'px';
+  const bg = document.getElementById('bg'), [cx, cy, cw, ch] = L.crop, s = L.w / cw;
+  bg.style.backgroundImage = `url(${L.img})`; bg.style.backgroundSize = `${1672 * s}px ${941 * s}px`;
+  bg.style.backgroundPosition = `${-cx * s}px ${-cy * s}px`;
+  document.getElementById('veil').style.background = L.veil;
+  const place = (id, o) => { const el = document.getElementById(id); if (!o) { el.style.display = 'none'; return el; }
+    el.style.fontSize = o.size + 'px';
+    if (o.left !== undefined) { el.style.left = o.left + 'px'; el.style.width = o.width + 'px'; } else { el.style.left = 0; el.style.right = 0; }
+    if (o.top !== undefined) el.style.top = o.top + 'px'; else el.style.bottom = o.bottom + 'px'; return el; };
+  place('tag', L.tag); place('kicker', L.kicker); place('title', L.title); place('sub', L.sub); place('story', L.story); place('credit', L.credit);
+  document.getElementById('flute').style.width = (L.title.size * 3.2) + 'px';
+  window.ready = document.fonts.ready;
+</script>
+</body></html>
