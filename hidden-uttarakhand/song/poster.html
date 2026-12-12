@@ -20,6 +20,9 @@
   .title .w1, .title .w3 { display: block; line-height: 1.45; padding-top: .08em; margin: -.24em 0; }
   .title .w2 { display: block; font-size: .42em; line-height: 1.5; padding-top: .1em; margin: -.1em 0 -.12em; }
   .flute { display: block; margin: -.02em auto 0; }
+  .title.one .w1, .title.one .w3 { display: inline-block; margin: 0; }
+  .title.one .w2 { display: inline-block; font-size: .62em; margin: 0 .18em; vertical-align: .08em; }
+  .title.one .flute { margin-top: -.12em; }
   .tag { position: absolute; text-align: center; color: #e8edf8; font-family: Tiro; text-shadow: 0 .08em .3em rgba(0,0,0,.95); }
   .tag i { display: block; font: italic .72em Corm; color: #c9d4ea; letter-spacing: .04em; margin-top: .25em; }
   .kicker { position: absolute; text-align: center; font-family: Cinzel; font-weight: 600; letter-spacing: .3em; color: #dfe6f3; text-shadow: 0 .08em .3em rgba(0,0,0,.95); }
@@ -68,6 +71,13 @@
     thumb: { w: 1920, h: 1080, img: 'art/aanchhari-watching-jeetu.png', crop: [0, 0, 1672, 941], veil: 'linear-gradient(90deg, rgba(4,8,20,.15) 0%, rgba(4,8,20,.45) 30%, rgba(4,8,20,.35) 48%, transparent 62%), linear-gradient(180deg, transparent 55%, rgba(3,6,14,.8) 100%)',
       tag: null, kicker: { left: 140, width: 900, top: 150, size: 40 }, title: { left: 140, width: 900, top: 285, size: 205 }, sub: { left: 140, width: 900, top: 935, size: 46 }, story: null, credit: null },
     // Shorts / Reels / Story poster: the Aanchhari on the cliff above the clouds
+    // close-ups of the Aanchhari: face-on for the cover and the poster, the eye through her hair for the thumbnail
+    closeSquare: { w: 3000, h: 3000, img: 'art/aanchhari-face.png', crop: [366, 0, 941], veil: 'linear-gradient(180deg, rgba(4,8,20,.35) 0%, transparent 18%, transparent 62%, rgba(4,8,20,.8) 80%, rgba(3,6,14,.97) 100%)',
+      tag: null, title: { bottom: 380, size: 250, one: true }, sub: null, story: null, credit: { bottom: 130, size: 66 } },
+    closeThumb: { w: 1920, h: 1080, img: 'art/aanchhari-hair.png', crop: [0, 0, 1672, 941], veil: 'linear-gradient(90deg, rgba(3,6,14,.75) 0%, rgba(3,6,14,.55) 35%, transparent 60%)',
+      tag: null, kicker: { left: 90, width: 980, top: 150, size: 40 }, title: { left: 90, width: 980, top: 285, size: 205 }, sub: { left: 90, width: 980, top: 935, size: 46 }, story: null, credit: null },
+    closeTall: { w: 1080, h: 1920, img: 'art/aanchhari-face.png', crop: [572, 0, 529], veil: 'linear-gradient(180deg, rgba(4,8,20,.55) 0%, transparent 14%, transparent 60%, rgba(4,8,20,.8) 76%, rgba(3,6,14,.97) 100%)',
+      tag: { top: 90, size: 44 }, title: { bottom: 300, size: 118, one: true }, sub: { bottom: 220, size: 38 }, story: null, credit: { bottom: 80, size: 32 } },
     tall: { w: 1080, h: 1920, img: 'art/aanchhari-cliff.png', crop: [800, 0, 529], veil: 'linear-gradient(180deg, rgba(4,8,20,.75) 0%, rgba(4,8,20,.15) 18%, transparent 30%, transparent 46%, rgba(4,8,20,.7) 64%, rgba(3,6,14,.97) 100%)',
       tag: { top: 110, size: 46 }, title: { bottom: 430, size: 168 }, sub: { bottom: 330, size: 40 }, story: null, credit: { bottom: 110, size: 34 } },
   }[mode];
@@ -80,8 +90,9 @@
     el.style.fontSize = o.size + 'px';
     if (o.left !== undefined) { el.style.left = o.left + 'px'; el.style.width = o.width + 'px'; } else { el.style.left = 0; el.style.right = 0; }
     if (o.top !== undefined) el.style.top = o.top + 'px'; else el.style.bottom = o.bottom + 'px'; return el; };
-  place('tag', L.tag); place('kicker', L.kicker); place('title', L.title); place('sub', L.sub); place('story', L.story); place('credit', L.credit);
-  document.getElementById('flute').style.width = (L.title.size * 3.2) + 'px';
+  place('tag', L.tag); place('kicker', L.kicker);
+  if (L.title.one) document.getElementById('title').classList.add('one'); place('title', L.title); place('sub', L.sub); place('story', L.story); place('credit', L.credit);
+  document.getElementById('flute').style.width = (L.title.size * (L.title.one ? 5.4 : 3.2)) + 'px';
   window.ready = document.fonts.ready;
 </script>
 </body></html>

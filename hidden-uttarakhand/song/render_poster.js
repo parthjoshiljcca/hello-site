@@ -6,7 +6,10 @@ const { chromium } = require('playwright');
 const path = require('path');
 const JOBS = [['square', 3000, 3000, 'bagadwal-ki-bansuri-cover-3000.jpg'],
               ['thumb', 1920, 1080, 'bagadwal-ki-bansuri-youtube-thumbnail.jpg'],
-              ['tall', 1080, 1920, 'bagadwal-ki-bansuri-poster-9x16.jpg']];
+              ['tall', 1080, 1920, 'bagadwal-ki-bansuri-poster-9x16.jpg'],
+              ['closeSquare', 3000, 3000, 'bagadwal-ki-bansuri-aanchhari-cover-3000.jpg'],
+              ['closeThumb', 1920, 1080, 'bagadwal-ki-bansuri-aanchhari-youtube-thumbnail.jpg'],
+              ['closeTall', 1080, 1920, 'bagadwal-ki-bansuri-aanchhari-poster-9x16.jpg']];
 (async () => {
   const b = await chromium.launch();
   for (const [mode, w, h, file] of JOBS) {
