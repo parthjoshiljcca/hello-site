@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+  @font-face { font-family: Cinzel; font-weight: 600; src: url(../print/fonts/Cinzel-600.ttf); }
+  @font-face { font-family: Cinzel; font-weight: 400; src: url(../print/fonts/Cinzel-400.ttf); }
+  @font-face { font-family: CinzelD; font-weight: 700; src: url(../print/fonts/CinzelDecorative-700.ttf); }
+  @font-face { font-family: Tiro; src: url(../fonts/TiroDevanagariHindi.ttf); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 3000px; height: 3000px; background: #000; overflow: hidden; }
+  .art { position: absolute; inset: 0; background: url(art-square.jpg) center/cover; }
+  .shade { position: absolute; inset: 0; background:
+      linear-gradient(180deg, rgba(3,8,16,.82) 0%, rgba(3,8,16,.35) 22%, transparent 38%, transparent 58%, rgba(3,6,10,.55) 74%, rgba(3,6,10,.92) 100%); }
+  .gold { background: linear-gradient(180deg, #fff1c4 0%, #f4c457 45%, #c98a1e 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+          filter: drop-shadow(0 10px 30px rgba(0,0,0,.75)); }
+  .top { position: absolute; top: 150px; left: 0; right: 0; text-align: center; }
+  .top .k { font: 600 92px Cinzel; letter-spacing: 34px; color: #f3ead5; text-shadow: 0 6px 30px rgba(0,0,0,.8); padding-left: 34px; }
+  .top .s { font: 400 64px Cinzel; letter-spacing: 26px; color: #e8b54a; margin-top: 34px; padding-left: 26px; text-shadow: 0 6px 24px rgba(0,0,0,.8); }
+  .rule { display: flex; align-items: center; justify-content: center; gap: 40px; margin-top: 40px; }
+  .rule span { width: 520px; height: 5px; background: linear-gradient(90deg, transparent, #e8b54a, transparent); }
+  .rule svg { width: 120px; height: 60px; }
+  .bottom { position: absolute; bottom: 210px; left: 0; right: 0; text-align: center; }
+  .title { font: 700 228px/1.05 CinzelD; letter-spacing: 6px; word-spacing: 70px; }
+  .hi { font: 150px/1.2 Tiro; margin-top: 30px; }
+  .by { font: 600 96px Cinzel; letter-spacing: 22px; color: #f3ead5; margin-top: 70px; padding-left: 22px; text-shadow: 0 6px 30px rgba(0,0,0,.9); }
+</style></head><body>
+  <div class="art"></div><div class="shade"></div>
+  <div class="top"><div class="k">HIDDEN UTTARAKHAND</div><div class="s">TITLE SONG</div>
+    <div class="rule"><span></span><svg viewBox="0 0 64 34"><path d="M2 32 L20 10 L28 18 L40 2 L62 32 Z" fill="none" stroke="#e8b54a" stroke-width="3.5" stroke-linejoin="round"/></svg><span></span></div></div>
+  <div class="bottom"><div class="title gold" id="t">BAGDWAL KI<br>BANSURI</div><div class="hi gold" id="h">बगड्वाल की बाँसुरी</div><div class="by">PARTH D. JOSHI</div></div>
+</body></html>
