@@ -1,0 +1,149 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- High-energy version of the standing-character reel. Build: python3 build_fx.py (inlines the grunge mask). -->
+<style>
+@font-face{font-family:MuktaX;src:url(../fonts/Mukta-ExtraBold.ttf)}
+@font-face{font-family:Tiro;src:url(../fonts/TiroDevanagariHindi.ttf)}
+@font-face{font-family:CinzelB;src:url(../print/fonts/Cinzel-600.ttf)}
+@font-face{font-family:CormI;src:url(../fonts/Cormorant-Italic.ttf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#cam{position:absolute;inset:0;transform-origin:50% 42%}
+#grade{position:absolute;inset:0}
+.layer{position:absolute;inset:0;width:1080px;height:1920px}
+#rgbR,#rgbB{opacity:0;mix-blend-mode:screen}
+#rgbR{filter:sepia(1) saturate(8) hue-rotate(-50deg) brightness(.8)}
+#rgbB{filter:sepia(1) saturate(8) hue-rotate(160deg) brightness(.8)}
+.grunge{-webkit-mask-image:url(GRUNGE);-webkit-mask-size:600px 300px;mask-image:url(GRUNGE);mask-size:600px 300px}
+#words{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.w{font-family:MuktaX;color:#f6f2ea;line-height:.86;letter-spacing:-6px;white-space:nowrap;text-transform:uppercase;transform-origin:50% 55%}
+.w.red{color:#e3222d}
+.big{font-size:270px}.small{font-size:124px;letter-spacing:-2px}
+#pat{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0}
+#pat .r{font-family:MuktaX;font-size:300px;line-height:.82;white-space:nowrap;letter-spacing:-8px;color:#f6f2ea}
+#pat .r.red{color:#e3222d}
+#flare{position:absolute;width:900px;height:900px;margin:-450px 0 0 -450px;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(circle,rgba(255,250,235,1) 0,rgba(255,236,190,.55) 6%,rgba(255,210,150,.18) 18%,transparent 45%)}
+#streak{position:absolute;width:1800px;height:40px;margin:-20px 0 0 -900px;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(ellipse at center,rgba(255,245,220,.9),rgba(255,220,170,.25) 30%,transparent 70%)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.6) 100%);pointer-events:none}
+#grain{position:absolute;inset:0;opacity:.13;mix-blend-mode:overlay;pointer-events:none}
+#tint{position:absolute;inset:0;background:#e3222d;mix-blend-mode:multiply;opacity:0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#dim{position:absolute;inset:0;background:#07080b;opacity:0}
+#top{position:absolute;left:0;right:0;top:118px;text-align:center;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.8)}
+#top .h{font-family:Tiro;font-size:68px;line-height:1.1}
+#top .e{font-family:CinzelB;font-size:30px;letter-spacing:12px;margin-top:4px;color:#e9e3d6}
+#top .bar{width:0;height:4px;background:#e3222d;margin:14px auto 0}
+#end{position:absolute;left:0;right:0;top:520px;text-align:center;color:#f4efe6;opacity:0;perspective:1600px}
+#end .bk{width:400px;height:600px;margin:0 auto;background:url(../print/cover/front-final.jpg) center/cover;border-radius:3px 10px 10px 3px;box-shadow:0 50px 90px rgba(0,0,0,.8)}
+#end .t{font-family:CinzelB;font-size:68px;letter-spacing:8px;margin-top:74px}
+#end .s{font-family:CormI;font-size:54px;color:#d9d2c4;margin-top:4px}
+#end .l{display:inline-block;margin-top:36px;padding:16px 36px;background:#e3222d;font-family:CinzelB;font-size:36px;letter-spacing:5px;color:#fff}
+</style></head><body>
+<div id="cam"><div id="grade">
+ <img class="layer" id="bg">
+ <img class="layer" id="rgbR"><img class="layer" id="rgbB">
+ <div class="layer grunge" id="pat"></div>
+ <div class="layer grunge" id="words"></div>
+ <img class="layer" id="fg">
+ <div id="streak"></div><div id="flare"></div>
+</div></div>
+<div id="tint"></div>
+<canvas id="grain" width="540" height="960"></canvas>
+<div id="vig"></div>
+<div id="dim"></div>
+<div id="top"><div class="h" id="hn"></div><div class="e" id="en"></div><div class="bar" id="bar"></div></div>
+<div id="end"><div class="bk" id="bk"></div><div class="t">HIDDEN UTTARAKHAND</div><div class="s">a book by Parth D. Joshi</div>
+ <div class="l" id="ll">BOOK LAUNCH · 15 DECEMBER 2026</div></div>
+<div id="flash"></div>
+<script>
+// beats measured from the reference track (seconds)
+const BEATS=[4.14,4.78,5.13,5.46,5.74,6.1,6.43,6.75,7.08,7.4,7.73,8.06,8.37,8.71,9.03,9.35,10.01,10.34,10.67,10.98,11.31,11.64,11.96,12.29,12.62,12.95,13.27,13.6,13.92,14.25,16.35,16.53,17.18,17.83,18.17,18.49,18.81,19.13,20.15];
+const HITS=[4.14,9.35,14.5,16.35,19.75];       // section changes: flash + glitch
+const CHARS={
+ shaoni:{hi:'शाओनी',en:'SHAONI',lamp:[505,554],wordsTop:-330,sets:[
+  [['THE','small',4.14],['PLANNER','big',4.78],['OF','small',5.46],['IMPOSSIBLE','big',5.74,'red'],['THINGS','small',6.1]],
+  [['47','small',9.35],['ROWS','big',10.01],['RISK:','small',10.34],['ALWAYS','small',10.98],['LOW','big',11.31,'red']],
+  [['SHA','big',14.5],['O','big',15.0],['NI','big',15.75,'red']]]},
+ kshitij:{hi:'क्षितिज',en:'KSHITIJ',lamp:null,wordsTop:-230,sets:[
+  [['DAY','small',4.14],['ZERO','big',4.78],['DIDI SAYS','small',5.46],['NO DRAMA','big',5.74,'red'],['NOTED.','small',6.1]],
+  [['FOR','small',9.35],['FUTURE','big',10.01],['EVIDENCE.','small',10.34],['UNDERLINED','small',10.98],['TWICE','big',11.31,'red']],
+  [['KSHI','big',14.5],['TI','big',15.0],['J','big',15.75,'red']]]},
+};
+const q=new URLSearchParams(location.search), CID=q.get('c')||'shaoni', CH=CHARS[CID];
+const $=id=>document.getElementById(id);
+for(const id of ['bg','rgbR','rgbB'])$(id).src=`art/${CID}-bg.jpg`;
+$('fg').src=`art/${CID}-cut.png`;
+$('hn').textContent=CH.hi;$('en').textContent=CH.en;$('words').style.top=(CH.wordsTop||0)+'px';
+const SPANS=[[4.14,9.2],[9.35,14.35],[14.5,16.3]];
+const SETS=CH.sets.map((lines,i)=>({from:SPANS[i][0],to:SPANS[i][1],lines}));
+window.DUR=23.8;
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x), clamp=x=>x<0?0:x>1?1:x;
+const since=(t,list)=>{let b=-99;for(const x of list)if(x<=t)b=x;return t-b};
+let rs=1;const rnd=s=>{const x=Math.sin(s*12.9898)*43758.5453;return x-Math.floor(x)};
+let built='';
+function words(t){
+ const set=SETS.find(s=>t>=s.from&&t<s.to), W=$('words');
+ const key=set?set.from+':'+set.lines.filter(l=>t>=l[2]).length:'';
+ if(key!==built){built=key;W.innerHTML='';
+  if(set) for(const [txt,cls,at,col] of set.lines) if(t>=at){const d=document.createElement('div');d.className='w '+cls+(col?' '+col:'');d.textContent=txt;d.dataset.at=at;W.append(d);
+   if(d.offsetWidth>1050)d.style.fontSize=(parseFloat(getComputedStyle(d).fontSize)*1050/d.offsetWidth)+'px'}}
+ for(const d of W.children){const k=clamp((t-d.dataset.at)/.11), r=(rnd(+d.dataset.at)-.5)*7;
+  d.style.transform=`scale(${1.7-.7*ease(k)}) rotate(${r*(1-k)}deg)`;d.style.filter=k<1?`blur(${(1-k)*10}px)`:'none';d.style.opacity=k>0?1:0}
+}
+const PAT=$('pat');
+for(let i=0;i<6;i++){const d=document.createElement('div');d.className='r'+(i%3===1?' red':'');const N=CH.en;d.textContent=(N+' ').repeat(4).slice((i*3)%N.length);PAT.append(d)}
+const PAT_AT=[16.35,16.53,17.18,17.83,18.17,18.49];
+// film grain
+const gx=$('grain').getContext('2d'),gi=gx.createImageData(540,960);
+function grain(t){let s=Math.floor(t*30)*7919;for(let i=0;i<gi.data.length;i+=4){s=(s*1103515245+12345)&0x7fffffff;const v=s%255;gi.data[i]=gi.data[i+1]=gi.data[i+2]=v;gi.data[i+3]=255}gx.putImageData(gi,0,0)}
+window.render=function(t){
+ grain(t);
+ const far=t<4.14;
+ // camera: slow drift, a bump on every beat, a whip on the cut, strobe zooms on the build, a push to the end
+ const b=since(t,BEATS), bump=b<.25?Math.exp(-b*14)*.045:0;
+ let z=far?1.12-t*.01:1+(t-4.14)*.005+bump;
+ const cut=t-4.14; if(cut>=0&&cut<.35)z*=1+.28*(1-ease(cut/.35));
+ if(t>=13.27&&t<14.5){const i=[13.27,13.6,13.92,14.25].filter(x=>x<=t).length;z*=i%2?1.22:1.0}
+ if(t>18.2&&t<19.75)z*=1+.3*ease((t-18.2)/1.4);
+ const sh=b<.2?Math.exp(-b*16):0, sx=(rnd(t*30)-.5)*22*sh, sy=(rnd(t*31+3)-.5)*22*sh;
+ $('cam').style.transform=`translate(${sx}px,${sy}px) scale(${z})`;
+ $('grade').style.filter=(far?`blur(${Math.max(0,20-4.6*t)}px) `:'')+'contrast(1.14) saturate(1.12) brightness(1.02)';
+ // RGB split on section changes and lighter on each beat
+ const h=since(t,HITS), g=h<.3?(1-h/.3):(b<.12?.35*(1-b/.12):0);
+ $('rgbR').style.opacity=g*.7;$('rgbB').style.opacity=g*.7;
+ $('rgbR').style.transform=`translateX(${18*g}px)`;$('rgbB').style.transform=`translateX(${-18*g}px)`;
+ // headlamp flare: pulses with the beat, blooms on the cut and the strobe
+ const [lx,ly]=CH.lamp||[0,0],f=$('flare'),st=$('streak');f.style.display=st.style.display=CH.lamp?'block':'none';
+ let fl=far?.25+.15*Math.sin(t*3):.45+.5*(b<.3?Math.exp(-b*8):0);
+ if(cut>=0&&cut<.6)fl=Math.max(fl,1.6*(1-cut/.6));
+ if(t>=13.27&&t<14.5)fl=Math.max(fl,1.2);
+ if(t>=19.75)fl*=1-ease((t-19.75)/.4);
+ f.style.left=st.style.left=lx+'px';f.style.top=st.style.top=ly+'px';
+ f.style.opacity=Math.min(1,fl);f.style.transform=`scale(${.6+.6*fl})`;
+ st.style.opacity=Math.min(1,fl*.9);st.style.transform=`scaleX(${.6+.8*fl})`;
+ words(t);
+ // name pattern slams in row by row, alternating sides, then keeps sliding
+ const rows=[...PAT.children];
+ rows.forEach((r,i)=>{const a=PAT_AT[i],k=clamp((t-a)/.14);r.style.visibility=t>=a?'visible':'hidden';
+  const dir=i%2?-1:1;r.style.transform=`translateX(${dir*((1-ease(k))*1300+(t-a)*50)}px)`});
+ PAT.style.opacity=t>=16.35?1:0;
+ // red tint on the strobe build
+ $('tint').style.opacity=(t>=13.27&&t<14.5)?(([13.27,13.6,13.92,14.25].filter(x=>x<=t).length%2)?.28:0):0;
+ // flashes
+ let fla=0;for(const x of HITS){const d=t-x;if(d>=0&&d<.25)fla=Math.max(fla,(1-d/.25)*.85)}
+ if(b<.07&&!far)fla=Math.max(fla,.18);
+ if(far&&t>3.51&&t<3.7)fla=Math.max(fla,(1-(t-3.51)/.19)*.5);
+ const e=ease((t-19.75)/.3);
+ // end: dim, grey pattern, book slam with a flash on the last hit
+ $('dim').style.opacity=e*.78;
+ rows.forEach(r=>r.style.opacity=1-.6*e);
+ $('top').style.opacity=(t>=4.14?1:0)*(1-e);
+ $('bar').style.width=(t>=4.14?Math.min(260,(t-4.14)*600):0)+'px';
+ const k2=clamp((t-20.15)/.18),en=$('end');en.style.opacity=t>=20.15?1:0;
+ $('bk').style.transform=`scale(${1.7-.7*ease(k2)}) rotateY(${-20+7*Math.sin(t*1.2)}deg) rotateX(5deg)`;
+ if(t>=20.15&&t<20.4)fla=Math.max(fla,(1-(t-20.15)/.25)*.9);
+ const k3=clamp((t-20.6)/.15);$('ll').style.transform=`scale(${1.5-.5*ease(k3)})`;$('ll').style.opacity=t>=20.6?1:0;
+ $('flash').style.opacity=fla;
+};
+</script></body></html>
