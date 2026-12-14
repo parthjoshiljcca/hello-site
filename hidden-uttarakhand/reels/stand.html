@@ -29,22 +29,35 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
 #end .l{display:inline-block;margin-top:34px;padding:14px 34px;border:2px solid #c9a24a;font-family:CinzelB;font-size:34px;letter-spacing:5px;color:#f3d58a}
 </style></head><body>
 <div id="cam">
- <img id="bg" src="art/aanchhari-bg.jpg">
+ <img id="bg">
  <div id="pat"></div>
  <div id="words"></div>
- <img id="fg" src="art/aanchhari-cut.png">
+ <img id="fg">
 </div>
 <div id="dim"></div>
-<div id="top"><div class="h">आँछरी</div><div class="e">AANCHHARI</div></div>
+<div id="top"><div class="h" id="hn"></div><div class="e" id="en"></div></div>
 <div id="end"><div class="bk" id="bk"></div><div class="t">HIDDEN UTTARAKHAND</div><div class="s">a book by Parth D. Joshi</div>
  <div class="l">BOOK LAUNCH · 15 DECEMBER 2026</div></div>
 <script>
 // word timings follow the reference reel's beat (seconds); each set builds up line by line, then clears
-const SETS=[
- {from:4.25,to:9.1, lines:[['SHE','big',4.25],['TAKES','big',4.75],['WHAT SHE','small',5.5],['LOVES','big',5.75],['MOST','small',6.0]]},
- {from:9.25,to:14.35,lines:[["DON'T",'small',9.25],['WHISTLE','big',9.75],["DON'T SING,",'small',10.0],["DON'T",'small',11.0],['WEAR RED','big',11.25]]},
- {from:14.5,to:16.45,lines:[['AAN','big',14.5],['CHHA','big',15.0],['RI,','big',15.75]]},
-];
+// one entry per character: picture, name, and the words that hit on the beat
+const CHARS={
+ aanchhari:{hi:'आँछरी',en:'AANCHHARI',sets:[
+  [['SHE','big',4.25],['TAKES','big',4.75],['WHAT SHE','small',5.5],['LOVES','big',5.75],['MOST','small',6.0]],
+  [["DON'T",'small',9.25],['WHISTLE','big',9.75],["DON'T SING,",'small',10.0],["DON'T",'small',11.0],['WEAR RED','big',11.25]],
+  [['AAN','big',14.5],['CHHA','big',15.0],['RI,','big',15.75]]]},
+ shaoni:{hi:'शाओनी',en:'SHAONI',wordsTop:-330,sets:[
+  [['THE','small',4.25],['PLANNER','big',4.75],['OF','small',5.5],['IMPOSSIBLE','big',5.75],['THINGS','small',6.0]],
+  [['47','small',9.25],['ROWS','big',9.75],['RISK:','small',10.0],['ALWAYS','small',11.0],['LOW','big',11.25]],
+  [['SHA','big',14.5],['O','big',15.0],['NI,','big',15.75]]]},
+};
+const CH=CHARS[new URLSearchParams(location.search).get('c')||'aanchhari'];
+document.getElementById('bg').src=`art/${new URLSearchParams(location.search).get('c')||'aanchhari'}-bg.jpg`;
+document.getElementById('fg').src=`art/${new URLSearchParams(location.search).get('c')||'aanchhari'}-cut.png`;
+if(CH.wordsTop!=null)document.getElementById('words').style.top=CH.wordsTop+'px';
+document.getElementById('hn').textContent=CH.hi;document.getElementById('en').textContent=CH.en;
+const SPANS=[[4.25,9.1],[9.25,14.35],[14.5,16.45]];
+const SETS=CH.sets.map((lines,i)=>({from:SPANS[i][0],to:SPANS[i][1],lines}));
 window.DUR=23.8;
 const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
 const $=id=>document.getElementById(id);
@@ -53,11 +66,11 @@ function words(t){
  const set=SETS.find(s=>t>=s.from&&t<s.to), W=$('words');
  const key=set?set.from+':'+set.lines.filter(l=>t>=l[2]).length:'';
  if(key!==built){built=key;W.innerHTML='';
-  if(set) for(const [txt,cls,at] of set.lines) if(t>=at){const d=document.createElement('div');d.className='w '+cls;d.textContent=txt;d.dataset.at=at;W.append(d)}}
+  if(set) for(const [txt,cls,at] of set.lines) if(t>=at){const d=document.createElement('div');d.className='w '+cls;d.textContent=txt;d.dataset.at=at;W.append(d);const fs=parseFloat(getComputedStyle(d).fontSize);if(d.offsetWidth>1040)d.style.fontSize=(fs*1040/d.offsetWidth)+'px'}}
  for(const d of W.children){const k=(t-d.dataset.at)/.12;const s=k<1?1.18-.18*ease(k):1;d.style.transform=`scale(${s})`;d.style.opacity=k<0?0:1}
 }
 // the closing pattern: the name tiled across the frame, rows arriving on the beat
-const PAT_ROWS=['AANCHHARI AANCHHARI','CHHARI AANCHHARI AAN','AANCHHARI AANCHHARI','RI AANCHHARI AANCHHA','AANCHHARI AANCHHARI','CHHARI AANCHHARI AAN'];
+const N=CH.en, PAT_ROWS=[0,1,2,3,4,5].map(i=>{const r=(N+' ').repeat(4);const o=(i*3)%N.length;return r.slice(o)});
 const P=$('pat');for(const r of PAT_ROWS){const d=document.createElement('div');d.className='r';d.textContent=r;P.append(d)}
 window.render=function(t){
  // 0-4 s: out of focus, far away; then a hard cut to sharp
