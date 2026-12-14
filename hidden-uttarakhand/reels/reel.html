@@ -1,0 +1,137 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Corm;src:url(../fonts/Cormorant-Medium.ttf)}
+@font-face{font-family:CormB;src:url(../fonts/Cormorant-Bold.ttf)}
+@font-face{font-family:CormI;src:url(../fonts/Cormorant-Italic.ttf)}
+@font-face{font-family:Kalam;src:url(../print/fonts/Kalam-400.ttf)}
+@font-face{font-family:KalamB;src:url(../print/fonts/Kalam-700.ttf)}
+@font-face{font-family:Mukta;src:url(../fonts/Mukta-Medium.ttf)}
+@font-face{font-family:MuktaX;src:url(../fonts/Mukta-ExtraBold.ttf)}
+@font-face{font-family:Marc;src:url(../print/fonts/Marcellus-400.ttf)}
+@font-face{font-family:LitI;src:url(../print/fonts/Literata-400i.ttf)}
+@font-face{font-family:Cinzel;src:url(../print/fonts/Cinzel-400.ttf)}
+@font-face{font-family:CinzelB;src:url(../print/fonts/Cinzel-600.ttf)}
+@font-face{font-family:Tiro;src:url(../fonts/TiroDevanagariHindi.ttf)}
+@font-face{font-family:Type;src:local("Nimbus Mono PS Bold"),local("NimbusMonoPS-Bold")}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0;overflow:hidden}
+.scene{position:absolute;inset:0;display:none}
+/* style 1: flashes */
+#flash{background:#000;color:#f1ede4}
+#flash .para{position:absolute;left:-400px;right:-400px;top:50%;}
+#flash .ln{white-space:nowrap;text-align:center;}
+#flash .hl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+#flash .pre{text-align:right;overflow:hidden;white-space:nowrap}
+#flash .post{text-align:left;overflow:hidden;white-space:nowrap}
+#flash .name{background:#1d9bf0;color:#05121c;padding:0 .14em;margin:0 .12em;line-height:1.05}
+/* style 1: paper */
+#paper{background:#e4d8bd}
+#paper .grain{position:absolute;inset:0;opacity:.5;
+ background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.35),transparent 60%),radial-gradient(ellipse at 80% 90%,rgba(120,90,40,.18),transparent 60%)}
+#type{position:absolute;left:90px;top:430px;font-family:Type,monospace;font-size:74px;color:#1c1a16;letter-spacing:2px}
+#type b{font-weight:700}
+#caret{display:inline-block;width:.55em;height:.9em;background:#1c1a16;vertical-align:-8%;margin-left:4px}
+#photo{position:absolute;left:50%;top:600px;width:720px;height:960px;transform:translateX(-50%);
+ box-shadow:0 30px 60px rgba(60,40,10,.35);border:14px solid #f6f1e4;overflow:hidden;background:#111}
+#photo img{width:100%;height:100%;object-fit:cover;transform-origin:50% 40%}
+/* style 2 */
+#quote{background:radial-gradient(ellipse at 50% 40%,#16203a 0%,#0a0f1d 55%,#05070d 100%)}
+#mist{position:absolute;inset:-200px;opacity:.35;
+ background:radial-gradient(ellipse at 20% 70%,rgba(110,140,190,.35),transparent 45%),radial-gradient(ellipse at 80% 30%,rgba(90,120,170,.3),transparent 40%)}
+#q{position:absolute;left:110px;right:110px;top:760px;text-align:center;color:#ece6da}
+#q .hi{font-family:Tiro;font-size:70px;line-height:1.5}
+#q .en{font-family:Cinzel;font-size:30px;letter-spacing:4px;margin-top:34px;color:#c9c2b4}
+#q .by{font-family:Cinzel;font-size:26px;letter-spacing:6px;margin-top:40px;color:#9a948a}
+#card{background:#05070d}
+#card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 35%}
+#card .shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,7,13,0) 45%,rgba(5,7,13,.75) 100%)}
+#nm{position:absolute;left:80px;bottom:330px;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+#nm .a{font-family:CinzelB;font-size:132px;letter-spacing:6px;line-height:1}
+#nm .b{font-family:CormI;font-size:104px;margin:-20px 0 0 150px;color:#e9e3f2}
+#dim{position:absolute;inset:0;background:#0b0d12}
+#end{position:absolute;left:0;right:0;top:760px;text-align:center;color:#f1ede4}
+#end .t{font-family:CinzelB;font-size:72px;letter-spacing:8px}
+#end .s{font-family:CormI;font-size:58px;margin-top:10px;color:#d9d2c4}
+#end .r{width:220px;height:2px;background:#c9a24a;margin:46px auto}
+#end .song{font-family:Tiro;font-size:52px;color:#e8c876}
+#end .d{font-family:Cinzel;font-size:30px;letter-spacing:6px;margin-top:18px;color:#bdb6a8}
+</style></head><body>
+<div id="stage">
+ <div class="scene" id="flash"><div class="para" id="para"></div></div>
+ <div class="scene" id="paper"><div class="grain"></div>
+  <div id="type"></div>
+  <div id="photo"><img src="art/aanchhari-portrait.jpg"></div></div>
+ <div class="scene" id="quote"><div id="mist"></div>
+  <div id="q"><div class="hi">“तेरा संगीत अब हमारा है।”</div>
+   <div class="en">“YOUR MUSIC IS OURS NOW.”</div><div class="by">— AANCHHARI</div></div></div>
+ <div class="scene" id="card"><img src="art/aanchhari-full.jpg"><div class="shade"></div>
+  <div id="nm"><div class="a">AANCHHARI</div><div class="b">of Khait Parvat</div></div>
+  <div id="dim"></div>
+  <div id="end"><div class="t">HIDDEN UTTARAKHAND</div><div class="s">a book by Parth D. Joshi</div>
+   <div class="r"></div><div class="song">बगड़वाल की बाँसुरी</div><div class="d">TITLE SONG · 26 DECEMBER</div></div></div>
+</div>
+<script>
+const NAME='Aanchhari!?';
+const FL=[ // [font, size, lines (one with {pre,post} is the highlighted line), duration]
+ ['Corm',144,['The spirits of the high meadows,','she said. Some say they’re fairies.',{pre:'girls who died young. Ask for',post:'in the'},'bugyal, and the mist answers.','They love beauty. They love music.'],.95],
+ ['Kalam',138,['Laal kapde mat pehenna. Zor se','mat gaana. Seeti mat bajana.',{pre:'Unko jo pasand aata hai…',post:'le jaati'},'hai. Shaoni took off her red scarf','and put it in her bag. Slowly.'],.85],
+ ['Mukta',132,['On the slopes of Khait Parvat,','the country of the fairies,',{pre:'Jeetu played his flute. And',post:'heard'},'him. They wanted his music','forever. He was never seen again.'],.75],
+ ['Marc',135,['Every valley tells it a little','differently. Every grandmother',{pre:'is right. Don’t whistle near',post:'after'},'dark. Don’t sing loudly.','Don’t wear red. Don’t go alone.'],.65],
+ ['LitI',129,['the mist comes down without','warning, and someone dances',{pre:'where the flowers grow.',post:'never'},'went on. She stayed up here,','in the high places, dancing.'],.55],
+ ['KalamB',141,['Isliye, beti, upar akele','mat aana. Unko jo pasand',{pre:'aata hai, use',post:'le'},'jaati hain. The goats looked','up. The fire went quiet.'],.48],
+ ['Corm',150,['pariyon ka desh. Three stones','beside the door, rebuilt',{pre:'for the',post:'every'},'night, in case they come','down from the bugyal.'],.42],
+];
+function el(t,c){const e=document.createElement('div');if(c)e.className=c;e.textContent=t;return e}
+function showFlash(i,local){
+ const p=document.getElementById('para');
+ if(p.dataset.i!==String(i)){p.dataset.i=String(i);p.innerHTML='';
+  if(i===FL.length){ // final: name alone, huge
+   const r=document.createElement('div');r.className='ln hl';r.style.fontFamily='MuktaX';r.style.fontSize='150px';
+   r.append(el('','pre'),el(NAME.toUpperCase(),'name'),el('','post'));p.append(r);
+  } else {
+   const [f,s,ls]=FL[i];p.style.fontFamily=f;p.style.fontSize=s+'px';p.style.lineHeight=1.55;
+   for(const l of ls){
+    if(typeof l==='string'){p.append(el(l,'ln'))}
+    else{const r=document.createElement('div');r.className='ln hl';r.append(el(l.pre+' ','pre'),el(NAME,'name'),el(' '+l.post,'post'));p.append(r)}
+   }}
+  const h=p.querySelector('.hl');p.style.marginTop=-(h.offsetTop+h.offsetHeight/2)+'px';
+ }
+ p.style.transform=`scale(${1+local*.035})`;
+}
+function show(id){for(const s of document.querySelectorAll('.scene'))s.style.display=s.id===id?'block':'none'}
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+const MODE=new URLSearchParams(location.search).get('m')||'who';
+window.DUR=MODE==='who'?11:12.5;
+window.render=function(t){
+ if(MODE==='who'){
+  let acc=.25; if(t<acc){show('flash');document.getElementById('para').innerHTML='';document.getElementById('para').dataset.i='';return}
+  for(let i=0;i<=FL.length;i++){const d=i<FL.length?FL[i][3]:1.0;
+   if(t<acc+d){show('flash');showFlash(i,(t-acc)/d);return} acc+=d}
+  // paper + typewriter
+  show('paper');const T=t-acc;const full='Who is ';const nm='AANCHHARI!?';
+  const n=Math.floor(T/.085);const all=full+nm;const k=Math.min(n,all.length);
+  const a=all.slice(0,Math.min(k,full.length)),b=k>full.length?all.slice(full.length,k):'';
+  const blink=(Math.floor(T*2.2)%2===0)||k<all.length;
+  document.getElementById('type').innerHTML=a.replace(/ /g,'&nbsp;')+'<b>'+b+'</b>'+(blink?'<span id="caret"></span>':'');
+  const pt=(T-1.7)/.7, ph=document.getElementById('photo');
+  ph.style.opacity=ease(pt);ph.style.transform=`translateX(-50%) translateY(${(1-ease(pt))*60}px)`;
+  ph.querySelector('img').style.transform=`scale(${1.12-Math.max(0,T-1.7)*.025})`;
+ } else {
+  if(t<3.8){show('quote');const q=document.getElementById('q');
+   const o=ease((t-.3)/.9)*(1-ease((t-3.3)/.5));q.style.opacity=o;
+   q.querySelector('.by').style.opacity=ease((t-1.2)/.8);
+   document.getElementById('mist').style.transform=`translateX(${t*18}px)`;return}
+  show('card');const T=t-3.8;
+  const img=document.querySelector('#card img');img.style.transform=`scale(${1.18-T*.018})`;
+  img.style.opacity=ease(T/.6);
+  const nm=document.getElementById('nm');const no=ease((T-.6)/.8);nm.style.opacity=no;
+  nm.querySelector('.a').style.transform=`translateY(${(1-no)*40}px)`;
+  nm.querySelector('.b').style.opacity=ease((T-1.1)/.9);
+  const d=ease((T-5.0)/.9);document.getElementById('dim').style.opacity=d*.78;
+  nm.style.opacity=no*(1-d*.75);
+  const e=document.getElementById('end');e.style.opacity=ease((T-5.5)/.8);
+  e.style.transform=`translateY(${(1-ease((T-5.5)/.8))*30}px)`;
+ }
+};
+</script></body></html>
