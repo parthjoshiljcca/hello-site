@@ -11,7 +11,7 @@ const FPS = 30;
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-  await p.goto('file://' + path.resolve(__dirname, 'reel.html') + '?m=' + mode);
+  await p.goto('file://' + path.resolve(__dirname, process.env.PAGE || 'reel.html') + '?m=' + mode);
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(400);
   const dur = await p.evaluate(() => window.DUR);
@@ -22,7 +22,7 @@ const FPS = 30;
     }
     await b.close(); return;
   }
-  const out = path.join(__dirname, 'out', `aanchhari-${mode}.mp4`);
+  const out = path.join(__dirname, 'out', (process.env.OUT || `aanchhari-${mode}.mp4`));
   const args = ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-'];
   if (SONG) args.push('-ss', SONG_AT, '-t', String(dur), '-i', SONG);
   args.push('-map', '0:v');
