@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Inter,system-ui,sans-serif}
+#bg{position:absolute;inset:0}
+#phone{position:absolute;left:290px;top:790px;width:500px;height:1030px;border-radius:72px;background:#0b0c10;
+ box-shadow:0 0 0 6px #2a2d35,0 0 0 9px #0b0c10,0 40px 90px rgba(0,0,0,.55);transform:rotate(-4deg)}
+#scr{position:absolute;inset:18px;border-radius:56px;overflow:hidden;
+ background:radial-gradient(120% 70% at 50% 25%,#3b4a7a 0%,#1a2140 55%,#0c1024 100%);color:#fff;text-align:center}
+#notch{position:absolute;top:18px;left:50%;width:150px;height:40px;margin-left:-75px;background:#000;border-radius:22px}
+#time{position:absolute;top:24px;left:44px;font-weight:600;font-size:26px}
+#bat{position:absolute;top:24px;right:40px;font-weight:600;font-size:24px;opacity:.9}
+#inc{position:absolute;top:150px;width:100%;font-size:28px;opacity:.75;letter-spacing:1px}
+#av{position:absolute;top:220px;left:50%;margin-left:-105px;width:210px;height:210px;border-radius:50%;
+ background:linear-gradient(145deg,#ff6b7a,#c2185b);display:flex;align-items:center;justify-content:center;font-size:110px;font-weight:700;
+ box-shadow:0 0 0 14px rgba(255,255,255,.08),0 0 0 32px rgba(255,255,255,.05)}
+#nm{position:absolute;top:470px;width:100%;font-size:64px;font-weight:700}
+#sub{position:absolute;top:555px;width:100%;font-size:28px;opacity:.7}
+#msg{position:absolute;top:640px;left:40px;right:40px;padding:18px 20px;border-radius:24px;background:rgba(255,255,255,.12);font-size:30px;font-weight:600}
+.btn{position:absolute;bottom:90px;width:130px;height:130px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.btn svg{width:64px;height:64px;fill:#fff}
+#dec{left:60px;background:#ff3b30}#acc{right:60px;background:#34c759}
+.lb{position:absolute;bottom:40px;width:130px;font-size:24px;opacity:.8}
+</style></head><body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<div id="phone"><div id="scr"><div id="notch"></div><div id="time">3:14</div><div id="bat">▮▮▮ 12%</div>
+<div id="inc">incoming call…</div><div id="av">M</div><div id="nm">Mummy ❤️</div><div id="sub">mobile · Ahmedabad</div>
+<div id="msg">“Sweater pehna?” 🧶</div>
+<div class="btn" id="dec"><svg viewBox="0 0 24 24"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.956.956 0 0 1 0-1.36C3.33 8.83 7.46 7 12 7s8.67 1.83 11.71 4.72c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg></div>
+<div class="lb" style="left:60px">Decline</div>
+<div class="btn" id="acc"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+<div class="lb" style="right:60px">Accept</div>
+</div></div>
+<script>
+const part=new URLSearchParams(location.search).get('part');
+if(part==='phone'){document.getElementById('bg').style.display='none'}
+else{document.getElementById('phone').style.display='none';
+const c=document.getElementById('bg').getContext('2d');let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+let g=c.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#0a1030');g.addColorStop(.45,'#1d2c63');g.addColorStop(.62,'#3a4a86');g.addColorStop(.66,'#7a6f9a');g.addColorStop(1,'#0b1222');
+c.fillStyle=g;c.fillRect(0,0,1080,1920);
+for(let i=0;i<260;i++){c.fillStyle=`rgba(255,255,255,${.2+R()*.7})`;const r=R()*1.8+.3;c.beginPath();c.arc(R()*1080,R()*1100,r,0,7);c.fill()}
+function ridge(y,amp,col,snow){c.beginPath();c.moveTo(0,1920);let x=0,h=y;const pts=[];while(x<=1090){h=y-R()*amp;pts.push([x,h]);x+=40+R()*60}
+for(const[px,py]of pts)c.lineTo(px,py);c.lineTo(1080,1920);c.closePath();c.fillStyle=col;c.fill();
+if(snow){c.save();c.clip();c.fillStyle='rgba(235,240,255,.85)';for(const[px,py]of pts){c.beginPath();c.moveTo(px-30,py+40);c.lineTo(px,py);c.lineTo(px+30,py+40);c.fill()}c.restore()}}
+ridge(1230,170,'#5a6795',true);ridge(1330,110,'#2c3866',false);ridge(1430,90,'#1b2448',false);
+for(let i=0;i<5;i++){const y=1380+i*70;const m=c.createLinearGradient(0,y-60,0,y+60);m.addColorStop(0,'rgba(200,210,240,0)');m.addColorStop(.5,'rgba(200,210,240,.13)');m.addColorStop(1,'rgba(200,210,240,0)');c.fillStyle=m;c.fillRect(0,y-60,1080,120)}
+g=c.createLinearGradient(0,1600,0,1920);g.addColorStop(0,'#1c2a22');g.addColorStop(1,'#0c140f');c.fillStyle=g;c.beginPath();c.moveTo(0,1640);
+for(let x=0;x<=1080;x+=30)c.lineTo(x,1620+Math.sin(x/140)*18+R()*8);c.lineTo(1080,1920);c.lineTo(0,1920);c.fill();}
+</script></body></html>
