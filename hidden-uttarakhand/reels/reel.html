@@ -56,8 +56,44 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
 #end .r{width:220px;height:2px;background:#c9a24a;margin:46px auto}
 #end .song{font-family:Tiro;font-size:52px;color:#e8c876}
 #end .d{font-family:Cinzel;font-size:30px;letter-spacing:6px;margin-top:18px;color:#bdb6a8}
+/* the 3D book: opening intro and closing card */
+#intro{background:radial-gradient(ellipse at 50% 42%,#1a2846 0%,#0a1020 55%,#04060c 100%);perspective:2400px;perspective-origin:50% 45%}
+#stars{position:absolute;inset:0}
+#book{position:absolute;left:50%;top:50%;width:600px;height:900px;margin:-470px 0 0 -300px;transform-style:preserve-3d}
+#book .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:4px 12px 12px 4px}
+#pageR{position:absolute;inset:8px 0;background:linear-gradient(90deg,#d9cfb8 0,#f3ecdc 5%,#f7f1e3 60%,#efe6d2 100%);border-radius:2px 10px 10px 2px;box-shadow:inset 10px 0 22px rgba(80,60,30,.2);text-align:center;color:#16213a}
+#pageR .brand{font-family:CinzelB;font-size:24px;letter-spacing:8px;color:#6b5a32;margin-top:90px}
+#pageR .k{font-family:Mukta;font-size:34px;color:#7a6a46;margin-top:110px;letter-spacing:2px}
+#pageR .lab{font-family:Tiro;font-size:150px;line-height:1.2;margin-top:10px}
+#pageR .en{font-family:CormI;font-size:60px;color:#4b3c1d;margin-top:4px}
+#pageR .rule{width:220px;height:2px;background:linear-gradient(90deg,transparent,#b8963f,transparent);margin:40px auto 0}
+#pageR .by{position:absolute;left:0;right:0;bottom:60px;font-family:Tiro;font-size:34px;color:#6b5a32}
+#cover{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d}
+#cover .front{background:url(../print/cover/front-final.jpg) center/cover;box-shadow:inset 8px 0 14px rgba(0,0,0,.45)}
+#cover .back{transform:rotateY(180deg);background:radial-gradient(ellipse at 50% 40%,#1b2b4a,#0b1426 70%);border:12px solid #0b1426}
+#spine{position:absolute;left:0;top:0;width:44px;height:100%;transform-origin:left;transform:rotateY(90deg) translateX(-44px);background:linear-gradient(90deg,#0a1222,#1a2a48,#0a1222)}
+#bshadow{position:absolute;left:50%;top:50%;width:1000px;height:140px;margin:430px 0 0 -500px;background:radial-gradient(ellipse at center,rgba(0,0,0,.6),transparent 70%)}
+#whiteout{position:absolute;inset:0;background:#000;opacity:0}
+#outro{position:absolute;inset:0;opacity:0;background:rgba(6,8,14,.97);perspective:2000px}
+#cb{position:absolute;left:50%;top:300px;width:420px;height:630px;margin-left:-210px;transform-style:preserve-3d}
+#cb .f{position:absolute;inset:0;background:url(../print/cover/front-final.jpg) center/cover;border-radius:3px 10px 10px 3px;box-shadow:0 40px 80px rgba(0,0,0,.6)}
+#cb .sp{position:absolute;left:0;top:0;width:32px;height:100%;transform-origin:left;transform:rotateY(90deg) translateX(-32px);background:linear-gradient(90deg,#000,#1d1d1d,#000)}
+#cb .pg{position:absolute;right:0;top:6px;bottom:6px;width:30px;transform-origin:right;transform:rotateY(-90deg);background:repeating-linear-gradient(0deg,#efe7d3 0 2px,#d6cbb3 2px 3px)}
+#otx{position:absolute;left:0;right:0;top:1040px;text-align:center;color:#f1ede4}
+#otx .t{font-family:CinzelB;font-size:70px;letter-spacing:8px}
+#otx .s{font-family:CormI;font-size:56px;margin-top:6px;color:#d9d2c4}
+#otx .r{width:220px;height:2px;background:#c9a24a;margin:40px auto}
+#otx .song{font-family:Tiro;font-size:50px;color:#e8c876}
+#otx .d{font-family:Cinzel;font-size:28px;letter-spacing:6px;margin-top:16px;color:#bdb6a8}
 </style></head><body>
 <div id="stage">
+ <div class="scene" id="intro"><canvas id="stars" width="1080" height="1920"></canvas><div id="bshadow"></div>
+  <div id="book">
+   <div id="pageR"><div class="brand">HIDDEN UTTARAKHAND</div><div class="k">किरदार</div>
+    <div class="lab">आँछरी</div><div class="en">Aanchhari</div><div class="rule"></div><div class="by">पार्थ डी. जोशी</div></div>
+   <div id="spine"></div>
+   <div id="cover"><div class="face front"></div><div class="face back"></div></div>
+  </div><div id="whiteout"></div></div>
  <div class="scene" id="flash"><div class="para" id="para"></div></div>
  <div class="scene" id="paper"><div class="grain"></div>
   <div id="type"></div>
@@ -68,7 +104,10 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
  <div class="scene" id="card"><img src="art/aanchhari-full.jpg"><div class="shade"></div>
   <div id="nm"><div class="a">AANCHHARI</div><div class="b">of Khait Parvat</div></div>
   <div id="dim"></div>
-  <div id="end"><div class="t">HIDDEN UTTARAKHAND</div><div class="s">a book by Parth D. Joshi</div>
+  <div id="end" style="display:none"><div class="t">HIDDEN UTTARAKHAND</div><div class="s">a book by Parth D. Joshi</div>
+   <div class="r"></div><div class="song">बगड़वाल की बाँसुरी</div><div class="d">TITLE SONG · 26 DECEMBER</div></div></div>
+<div id="outro"><div id="cb"><div class="sp"></div><div class="pg"></div><div class="f"></div></div>
+  <div id="otx"><div class="t">HIDDEN UTTARAKHAND</div><div class="s">a book by Parth D. Joshi</div>
    <div class="r"></div><div class="song">बगड़वाल की बाँसुरी</div><div class="d">TITLE SONG · 26 DECEMBER</div></div></div>
 </div>
 <script>
@@ -100,10 +139,36 @@ function showFlash(i,local){
  p.style.transform=`scale(${1+local*.035})`;
 }
 function show(id){for(const s of document.querySelectorAll('.scene'))s.style.display=s.id===id?'block':'none'}
+const fadeIn=t=>t;
 const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
 const MODE=new URLSearchParams(location.search).get('m')||'who';
-window.DUR=MODE==='who'?11:12.5;
+const INTRO=3.6, OUT_AT=MODE==='who'?11:9.3, INNER=MODE==='who'?14:12.5;
+window.DUR=INTRO+INNER;
+// stars for the intro sky
+(()=>{const c=document.getElementById('stars').getContext('2d');let r=7;const R=()=>(r=(r*9301+49297)%233280)/233280;
+ for(let i=0;i<260;i++){c.fillStyle=`rgba(255,255,255,${.25+R()*.6})`;c.beginPath();c.arc(R()*1080,R()*1920,R()*1.8+.3,0,7);c.fill()}})();
+const lerp=(a,b,k)=>a+(b-a)*k;
+function intro(t){
+ show('intro');
+ const bookIn=ease(t/1.0),turn=ease((t-.4)/1.3),open=ease((t-1.2)/1.2),push=ease((t-2.75)/.85);
+ const ry=lerp(-34,-4,turn)+4*open,rx=lerp(14,3,turn),bx=open*150;
+ document.getElementById('book').style.transform=`translateX(${bx-push*150}px) translateZ(${lerp(-500,0,bookIn)}px) rotateX(${rx*(1-push)}deg) rotateY(${ry*(1-push)}deg) scale(${lerp(.8,1,bookIn)*lerp(1,4.2,push)})`;
+ document.getElementById('cover').style.transform=`rotateY(${-170*open}deg)`;
+ document.getElementById('bshadow').style.opacity=bookIn*(1-push)*.9;
+ for(const [sel,a] of [['.k',1.8],['.lab',2.0],['.en',2.25]]){const e=document.querySelector('#pageR '+sel);const k=ease((t-a)/.4);e.style.opacity=k;e.style.transform=`translateY(${(1-k)*16}px)`}
+ document.getElementById('whiteout').style.opacity=ease((t-3.25)/.35);
+ document.getElementById('intro').style.opacity=ease(t/.35);
+}
+function outro(T){
+ const k=ease((T-OUT_AT)/.9),o=document.getElementById('outro');o.style.opacity=k;
+ document.getElementById('cb').style.transform=`translateY(${(1-k)*80}px) rotateY(${-28+8*Math.sin(T*.9)}deg) rotateX(6deg)`;
+ const tk=ease((T-OUT_AT-.5)/.8),x=document.getElementById('otx');x.style.opacity=tk;x.style.transform=`translateY(${(1-tk)*30}px)`;
+}
 window.render=function(t){
+ if(t<INTRO){document.getElementById('outro').style.opacity=0;intro(t);return}
+ t-=INTRO; outro(t); inner(t);
+};
+function inner(t){
  if(MODE==='who'){
   let acc=.25; if(t<acc){show('flash');document.getElementById('para').innerHTML='';document.getElementById('para').dataset.i='';return}
   for(let i=0;i<=FL.length;i++){const d=i<FL.length?FL[i][3]:1.0;
@@ -133,5 +198,5 @@ window.render=function(t){
   const e=document.getElementById('end');e.style.opacity=ease((T-5.5)/.8);
   e.style.transform=`translateY(${(1-ease((T-5.5)/.8))*30}px)`;
  }
-};
+}
 </script></body></html>
