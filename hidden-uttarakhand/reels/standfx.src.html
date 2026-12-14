@@ -39,6 +39,19 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
 #end .t{font-family:CinzelB;font-size:68px;letter-spacing:8px;margin-top:74px}
 #end .s{font-family:CormI;font-size:54px;color:#d9d2c4;margin-top:4px}
 #end .l{display:inline-block;margin-top:36px;padding:16px 36px;background:#e3222d;font-family:CinzelB;font-size:36px;letter-spacing:5px;color:#fff}
+#end .av{font-family:CinzelB;font-size:26px;letter-spacing:8px;color:#d9d2c4;margin-top:40px;display:none}
+#end .lg{display:none;justify-content:center;gap:22px;margin-top:18px}
+#end .lg .c{background:#fff;border-radius:16px;height:96px;padding:0 26px;display:flex;align-items:center;gap:12px;box-shadow:0 14px 30px rgba(0,0,0,.5)}
+#end .lg img{height:58px}
+#end .lg .np img{height:66px}
+#end .lg .np span{font-family:MuktaX;font-size:38px;color:#222;letter-spacing:-.5px}
+#end .st{display:none;font-family:CormI;font-size:40px;color:#f4efe6;margin-top:22px}
+body.out #end{top:400px}
+body.out #end .bk{width:340px;height:510px}
+body.out #end .t{margin-top:56px}
+body.out #end .l{font-size:44px;letter-spacing:10px;padding:14px 44px}
+body.out #end .av,body.out #end .st{display:block}
+body.out #end .lg{display:flex}
 </style></head><body>
 <div id="cam"><div id="grade">
  <img class="layer" id="bg">
@@ -54,7 +67,10 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
 <div id="dim"></div>
 <div id="top"><div class="h" id="hn"></div><div class="e" id="en"></div><div class="bar" id="bar"></div></div>
 <div id="end"><div class="bk" id="bk"></div><div class="t">HIDDEN UTTARAKHAND</div><div class="s">a book by Parth D. Joshi</div>
- <div class="l" id="ll">BOOK LAUNCH · 15 DECEMBER 2026</div></div>
+ <div class="l" id="ll">BOOK LAUNCH · 15 DECEMBER 2026</div>
+ <div class="av" id="av">AVAILABLE ON</div>
+ <div class="lg" id="lg"><div class="c"><img src="art/logo-amazon.png"></div><div class="c"><img src="art/logo-flipkart.png"></div><div class="c np"><img src="art/logo-notionpress-icon.png"><span>Notion Press</span></div></div>
+ <div class="st" id="st">&amp; 30,000+ online stores in 150+ countries</div></div>
 <div id="flash"></div>
 <script>
 // beats measured from the reference track (seconds)
@@ -106,7 +122,8 @@ const CHARS={
   [['MUMMY:','small',9.35],['SWEATER','big',10.01],['PEHNA?!','big',10.67,'red'],['THREE SWEATERS.','small',11.31]],
   [['PAR','big',14.5],['TH','big',15.0,'red']]]},
 };
-const q=new URLSearchParams(location.search), CID=q.get('c')||'shaoni', CH=CHARS[CID];
+const q=new URLSearchParams(location.search), CID=q.get('c')||'shaoni', CH=CHARS[CID], OUT=q.get('end')==='out';
+if(OUT){document.body.classList.add('out');document.getElementById('ll').textContent='OUT NOW';}
 const $=id=>document.getElementById(id);
 for(const id of ['bg','rgbR','rgbB'])$(id).src=`art/${CID}-bg.jpg`;
 $('fg').src=`art/${CID}-cut.png`;
@@ -180,6 +197,7 @@ window.render=function(t){
  $('bk').style.transform=`scale(${1.7-.7*ease(k2)}) rotateY(${-20+7*Math.sin(t*1.2)}deg) rotateX(5deg)`;
  if(t>=20.15&&t<20.4)fla=Math.max(fla,(1-(t-20.15)/.25)*.9);
  const k3=clamp((t-20.6)/.15);$('ll').style.transform=`scale(${1.5-.5*ease(k3)})`;$('ll').style.opacity=t>=20.6?1:0;
+ if(OUT){for(const[id,at]of[['av',21.0],['lg',21.0],['st',21.45]]){const k=clamp((t-at)/.15);$(id).style.opacity=t>=at?1:0;$(id).style.transform=`scale(${1.4-.4*ease(k)})`}}
  $('flash').style.opacity=fla;
 };
 </script></body></html>
