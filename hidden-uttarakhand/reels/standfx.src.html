@@ -52,6 +52,11 @@ body.out #end .t{margin-top:56px}
 body.out #end .l{font-size:44px;letter-spacing:10px;padding:14px 44px}
 body.out #end .av,body.out #end .st{display:block}
 body.out #end .lg{display:flex}
+body.bd #end{top:480px}
+#bd{position:absolute;left:0;right:0;top:60px;text-align:center;opacity:0;z-index:30}
+#bd .a{font-family:CinzelB;font-size:30px;letter-spacing:12px;color:#f3c969}
+#bd .b{font-family:CinzelB;font-size:76px;letter-spacing:4px;color:#fff;margin-top:6px;text-shadow:0 0 30px rgba(243,201,105,.55)}
+#bd .c{font-family:CormI;font-size:44px;color:#f3c969;margin-top:2px}
 </style></head><body>
 <div id="cam"><div id="grade">
  <img class="layer" id="bg">
@@ -71,6 +76,7 @@ body.out #end .lg{display:flex}
  <div class="av" id="av">AVAILABLE ON</div>
  <div class="lg" id="lg"><div class="c"><img src="art/logo-amazon.png"></div><div class="c"><img src="art/logo-flipkart.png"></div><div class="c np"><img src="art/logo-notionpress-icon.png"><span>Notion Press</span></div></div>
  <div class="st" id="st">&amp; 30,000+ online stores in 150+ countries</div></div>
+<div id="bd"><div class="a">TODAY IS HER DAY</div><div class="b">HAPPY BIRTHDAY,</div><div class="b">SHAONI!</div><div class="c">the planner of impossible things</div></div>
 <div id="flash"></div>
 <script>
 // beats measured from the reference track (seconds)
@@ -122,7 +128,7 @@ const CHARS={
   [['MUMMY:','small',9.35],['SWEATER','big',10.01],['PEHNA?!','big',10.67,'red'],['THREE SWEATERS.','small',11.31]],
   [['PAR','big',14.5],['TH','big',15.0,'red']]]},
 };
-const q=new URLSearchParams(location.search), CID=q.get('c')||'shaoni', CH=CHARS[CID], OUT=q.get('end')==='out';
+const q=new URLSearchParams(location.search), CID=q.get('c')||'shaoni', CH=CHARS[CID], OUT=q.get('end')==='out', BD=q.get('bd')==='1';if(BD)document.body.classList.add('bd');
 if(OUT){document.body.classList.add('out');document.getElementById('ll').textContent='OUT NOW';}
 const $=id=>document.getElementById(id);
 for(const id of ['bg','rgbR','rgbB'])$(id).src=`art/${CID}-bg.jpg`;
@@ -198,6 +204,7 @@ window.render=function(t){
  if(t>=20.15&&t<20.4)fla=Math.max(fla,(1-(t-20.15)/.25)*.9);
  const k3=clamp((t-20.6)/.15);$('ll').style.transform=`scale(${1.5-.5*ease(k3)})`;$('ll').style.opacity=t>=20.6?1:0;
  if(OUT){for(const[id,at]of[['av',21.0],['lg',21.0],['st',21.45]]){const k=clamp((t-at)/.15);$(id).style.opacity=t>=at?1:0;$(id).style.transform=`scale(${1.4-.4*ease(k)})`}}
+ if(BD){const kb=clamp((t-20.3)/.2);$('bd').style.opacity=t>=20.3?1:0;$('bd').style.transform=`scale(${1.3-.3*ease(kb)})`;if(t>=20.3&&t<20.5)fla=Math.max(fla,.6)}
  $('flash').style.opacity=fla;
 };
 </script></body></html>

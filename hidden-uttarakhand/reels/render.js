@@ -11,7 +11,7 @@ const FPS = 30;
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-  await p.goto('file://' + path.resolve(__dirname, process.env.PAGE || 'reel.html') + '?m=' + mode + '&c=' + (process.env.CHAR || 'aanchhari') + (process.env.END ? '&end=' + process.env.END : ''));
+  await p.goto('file://' + path.resolve(__dirname, process.env.PAGE || 'reel.html') + '?m=' + mode + '&c=' + (process.env.CHAR || 'aanchhari') + (process.env.END ? '&end=' + process.env.END : '') + (process.env.EXTRA || ''));
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(400);
   const dur = await p.evaluate(() => window.DUR);
