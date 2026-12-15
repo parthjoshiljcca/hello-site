@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:CinzelB;src:url(../print/fonts/Cinzel-600.ttf)}
+@font-face{font-family:CormI;src:url(../fonts/Cormorant-Italic.ttf)}
+@font-face{font-family:MuktaX;src:url(../fonts/Mukta-ExtraBold.ttf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
+.card{display:none;position:absolute;inset:0;text-align:center;color:#f4efe6}
+body.end .card{display:block;background:radial-gradient(ellipse at 50% 34%,#1d2c4a 0%,#0b111f 60%,#05070d 100%)}
+.bk{width:520px;height:784px;margin:210px auto 0;background:url(../print/cover/front-final.jpg) center/cover;border-radius:6px 14px 14px 6px;box-shadow:-14px 0 0 #0b0f19 inset,0 40px 90px rgba(0,0,0,.75),0 0 120px rgba(243,201,105,.18)}
+.t{font-family:CinzelB;font-size:70px;letter-spacing:6px;margin-top:70px}
+.s{font-family:CormI;font-size:54px;color:#d9d2c4;margin-top:4px}
+.l{display:inline-block;margin-top:40px;padding:14px 44px;background:#e3222d;font-family:CinzelB;font-size:44px;letter-spacing:10px;color:#fff}
+.av{font-family:CinzelB;font-size:26px;letter-spacing:8px;color:#d9d2c4;margin-top:40px}
+.lg{display:flex;justify-content:center;gap:22px;margin-top:18px}
+.lg .c{background:#fff;border-radius:16px;height:96px;padding:0 26px;display:flex;align-items:center;gap:12px}
+.lg img{height:58px}.lg .np img{height:66px}
+.lg .np span{font-family:MuktaX;font-size:38px;color:#222}
+.st{font-family:CormI;font-size:40px;margin-top:22px}
+.badge{display:none;position:absolute;left:0;right:0;top:55px;text-align:center}
+body.badge .badge{display:block}
+.badge .k{display:inline-block;font-family:CinzelB;font-size:30px;letter-spacing:12px;color:#fff;background:rgba(227,34,45,.92);padding:12px 30px 10px 42px}
+.badge .n{font-family:CinzelB;font-size:64px;letter-spacing:5px;color:#fff;margin-top:18px;text-shadow:0 4px 24px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.9)}
+.badge .b{font-family:CormI;font-size:44px;color:#f3c969;margin-top:2px;text-shadow:0 3px 18px rgba(0,0,0,.9)}
+</style></head><body>
+<div class="card"><div class="bk"></div><div class="t">HIDDEN UTTARAKHAND</div><div class="s">a book by Parth D. Joshi</div>
+<div class="l">OUT NOW</div><div class="av">AVAILABLE ON</div>
+<div class="lg"><div class="c"><img src="art/logo-amazon.png"></div><div class="c"><img src="art/logo-flipkart.png"></div><div class="c np"><img src="art/logo-notionpress-icon.png"><span>Notion Press</span></div></div>
+<div class="st">&amp; 30,000+ online stores in 150+ countries</div></div>
+<div class="badge"><div class="k">READER'S REVIEW</div><div class="n">HIDDEN UTTARAKHAND</div><div class="b">a book by Parth D. Joshi</div></div>
+<script>const m=location.hash.slice(1);document.body.className=m;document.querySelector(m==='end'?'.card':'.badge').style.display='block'</script></body></html>
