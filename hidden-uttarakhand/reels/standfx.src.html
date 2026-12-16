@@ -57,13 +57,17 @@ body.bd #end{top:480px}
 #bd .a{font-family:CinzelB;font-size:30px;letter-spacing:12px;color:#f3c969}
 #bd .b{font-family:CinzelB;font-size:76px;letter-spacing:4px;color:#fff;margin-top:6px;text-shadow:0 0 30px rgba(243,201,105,.55)}
 #bd .c{font-family:CormI;font-size:44px;color:#f3c969;margin-top:2px}
+#cap2{position:absolute;left:0;right:0;top:300px;text-align:center;font:italic 400 44px "Liberation Sans",Arial,sans-serif;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.7);display:none;z-index:20}
+#bdg{position:absolute;display:none;align-items:center;gap:16px;z-index:20}
+#bdg .ic{width:60px;height:90px;background:url(../print/cover/front-final.jpg) center/cover;border-radius:3px 6px 6px 3px}
+#bdg .tx{font:700 38px "Liberation Sans",Arial,sans-serif;color:#fff;letter-spacing:1px;text-shadow:0 2px 12px rgba(0,0,0,.7)}
 </style></head><body>
 <div id="cam"><div id="grade">
  <img class="layer" id="bg">
  <img class="layer" id="rgbR"><img class="layer" id="rgbB">
  <div class="layer grunge" id="pat"></div>
  <div class="layer grunge" id="words"></div>
- <img class="layer" id="fg">
+ <img class="layer" id="fg"><img class="layer" id="wsil" style="display:none">
  <div id="streak"></div><div id="flare"></div>
 </div></div>
 <div id="tint"></div>
@@ -77,6 +81,7 @@ body.bd #end{top:480px}
  <div class="lg" id="lg"><div class="c"><img src="art/logo-amazon.png"></div><div class="c"><img src="art/logo-flipkart.png"></div><div class="c np"><img src="art/logo-notionpress-icon.png"><span>Notion Press</span></div></div>
  <div class="st" id="st">&amp; 30,000+ online stores in 150+ countries</div></div>
 <div id="bd"><div class="a">TODAY IS HER DAY</div><div class="b">HAPPY BIRTHDAY,</div><div class="b">SHAONI!</div><div class="c">the planner of impossible things</div></div>
+<div id="cap2"></div><div id="bdg"><div class="ic" id="bic"></div><div class="tx">HIDDEN UTTARAKHAND</div></div>
 <div id="flash"></div>
 <script>
 // beats measured from the reference track (seconds)
@@ -217,11 +222,38 @@ window.render=function(t){
  if(BD){const kb=clamp((t-20.3)/.2);$('bd').style.opacity=t>=20.3?1:0;$('bd').style.transform=`scale(${1.3-.3*ease(kb)})`;if(t>=20.3&&t<20.5)fla=Math.max(fla,.6)}
  $('flash').style.opacity=fla;
 };
-if(SONG2){const R=window.render;window.render=tn=>{TN=tn;R(toOld(tn));
- // breakdown (6.5-7.95): the song dips, so the picture dims and goes quiet before the re-drop
- if(tn>=6.5&&tn<7.99){const d=Math.min(1,(tn-6.5)/.3);$('grade').style.filter+=` brightness(${1-.25*d}) saturate(${1-.3*d})`}
- // a flash on the first beat of every bar
- const kk=Math.floor((tn-0.39)/0.4475), bt=0.39+0.4475*kk, act=(tn>=2.63&&tn<6.5)||(tn>=7.99&&tn<11.57)||(tn>=13.37&&tn<17.0);
- if(act&&kk%4===1&&tn-bt<.12){const f=$('flash');f.style.opacity=Math.max(+f.style.opacity||0,.4*(1-(tn-bt)/.12))}
-}}
+if(SONG2){const R=window.render;
+ $('wsil').src=`art/${CID}-cut.png`;
+ const P=0.448, B0=0.39, LEAD=0.04;
+ const WHITE=[9,19,30], BLACK=[13,33];          // beats where the person turns white / black (reference effect)
+ window.render=raw=>{const tn=raw+LEAD;TN=tn;R(toOld(tn));
+  const kk=Math.floor((tn-B0)/P), bt=B0+P*kk, db=tn-bt;
+  const act=(tn>=2.63&&tn<6.5)||(tn>=7.99&&tn<11.57)||(tn>=13.37&&tn<17.0), end=tn>=17.15;
+  // breakdown dip
+  if(tn>=6.5&&tn<7.99){const d=Math.min(1,(tn-6.5)/.3);$('grade').style.filter+=` brightness(${1-.25*d}) saturate(${1-.3*d})`}
+  // harder hit on every beat: punch zoom, RGB split, small flash; bigger on the first beat of each bar
+  const bar=kk%4===1, hit=act&&db<.18?Math.exp(-db*18):0, amp=bar?1.6:1;
+  $('grade').style.transform=`scale(${1+.07*hit*amp}) translateX(${(kk%2?1:-1)*14*hit*amp}px)`;
+  if(hit){const g=Math.min(1,.8*hit*amp);$('rgbR').style.opacity=g;$('rgbB').style.opacity=g;$('rgbR').style.transform=`translateX(${26*g}px)`;$('rgbB').style.transform=`translateX(${-26*g}px)`}
+  const f=$('flash');let fo=+f.style.opacity||0;
+  if(act&&db<.1&&!BLACK.includes(kk)&&!WHITE.includes(kk))fo=Math.max(fo,(bar?.55:.18)*(1-db/.1));
+  // white burst at the strobe and on the re-drop
+  for(const x of [7.99,11.59]){const d=tn-x;if(d>=0&&d<.15)fo=Math.max(fo,1-d/.15)}
+  f.style.opacity=fo;
+  // white / black silhouette for one beat
+  const w=$('wsil'), isW=WHITE.includes(kk), isB=BLACK.includes(kk);
+  w.style.display=(isW||isB)&&!end?'block':'none';
+  w.style.filter=isW?'brightness(0) invert(1)':'brightness(0)';
+  if(isB&&!end){$('grade').style.filter+=' brightness(1.45) contrast(1.15)'}
+  // small italic caption and a corner badge, like the reference
+  const c=$('cap2');c.style.display=end?'none':'block';c.textContent=tn<2.63?'Who is Prof. Parth?':'The believer who codes-';
+  c.style.opacity=tn<.4?tn/.4:1;
+  const bd=$('bdg'),low=tn>=9.35;bd.style.display=end||tn<.9?'none':'flex';
+  bd.style.left=low?'60px':'';bd.style.right=low?'':'60px';bd.style.top=low?'1640px':'380px';
+  const hot=act&&(kk%4===1||kk%4===3)&&db<.25;
+  $('bic').style.boxShadow=hot?'0 0 0 4px #e3222d,0 0 26px #f3c969':'0 0 0 3px #fff';
+  $('bic').style.filter=hot?'none':'grayscale(1) brightness(1.3)';
+  // end: the book pops white, then colour on the logo hit, flickers like the reference logo
+  if(end){const b=$('bk');const col=tn>=17.75&&!(tn>=20.1);b.style.filter=col?'none':'grayscale(1) brightness(1.7) contrast(.8)'}
+ }}
 </script></body></html>
