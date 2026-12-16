@@ -67,7 +67,7 @@ body.bd #end{top:480px}
  <img class="layer" id="rgbR"><img class="layer" id="rgbB">
  <div class="layer grunge" id="pat"></div>
  <div class="layer grunge" id="words"></div>
- <img class="layer" id="fg"><img class="layer" id="wsil" style="display:none">
+ <img class="layer" id="fg">
  <div id="streak"></div><div id="flare"></div>
 </div></div>
 <div id="tint"></div>
@@ -81,7 +81,6 @@ body.bd #end{top:480px}
  <div class="lg" id="lg"><div class="c"><img src="art/logo-amazon.png"></div><div class="c"><img src="art/logo-flipkart.png"></div><div class="c np"><img src="art/logo-notionpress-icon.png"><span>Notion Press</span></div></div>
  <div class="st" id="st">&amp; 30,000+ online stores in 150+ countries</div></div>
 <div id="bd"><div class="a">TODAY IS HER DAY</div><div class="b">HAPPY BIRTHDAY,</div><div class="b">SHAONI!</div><div class="c">the planner of impossible things</div></div>
-<div id="cap2"></div><div id="bdg"><div class="ic" id="bic"></div><div class="tx">HIDDEN UTTARAKHAND</div></div>
 <div id="flash"></div>
 <script>
 // beats measured from the reference track (seconds)
@@ -176,10 +175,18 @@ window.render=function(t){
  if(t>=13.27&&t<14.5){const i=[13.27,13.6,13.92,14.25].filter(x=>x<=t).length;z*=i%2?1.22:1.0}
  if(t>18.2&&t<19.75)z*=1+.3*ease((t-18.2)/1.4);
  const sh=b<.2?Math.exp(-b*16):0, sx=(rnd(t*30)-.5)*22*sh, sy=(rnd(t*31+3)-.5)*22*sh;
- if(SONG2){ // beat-cut framings: every beat jumps between wide, face, chest and off-centre crops
-  const kk=Math.floor((TN-0.39)/0.4475), act=(TN>=2.63&&TN<6.5)||(TN>=7.99&&TN<11.57)||(TN>=13.37&&TN<17.0);
-  const FR=[[1,'50% 42%'],[1.3,'50% 30%'],[1.14,'50% 58%'],[1.22,'38% 36%']], f=act?FR[((kk%4)+4)%4]:FR[0];
+ if(SONG2){ // our own cut plan for the 134 BPM track
+  const P=0.448,B0=0.39, kk=Math.floor((TN-B0)/P), hk=Math.floor((TN-B0)/(P/2));
+  const FR=[[1,'50% 42%'],[1.3,'50% 30%'],[1.14,'50% 58%'],[1.22,'38% 36%']];
+  let f=FR[0];
+  if((TN>=4.42&&TN<6.5)||(TN>=9.8&&TN<10.69)||(TN>=13.38&&TN<16.07)) f=FR[((kk%4)+4)%4];   // a framing cut on every beat
+  else if(TN>=10.69&&TN<11.57||TN>=16.07&&TN<17.0) f=FR[((hk%4)+4)%4];                      // double-time cuts to build
   z*=f[0];$('cam').style.transformOrigin=f[1];
+  if(TN>=6.5&&TN<7.99){ // breakdown: one slow push into the face, then a snap back out on the last half-beat
+   const p=(TN-6.5)/1.27, back=TN>=7.77?ease((TN-7.77)/.22):0;
+   z=(1+.32*ease(Math.min(1,p)))*(1-back)+back*1.0;$('cam').style.transformOrigin='50% 30%';
+  }
+  if(TN>=2.18&&TN<2.63)z*=1+.25*ease((TN-2.18)/.45);  // riser into the drop
  }
  $('cam').style.transform=`translate(${sx}px,${sy}px) scale(${z})`;
  $('grade').style.filter=(far?`blur(${Math.max(0,20-4.6*t)}px) `:'')+'contrast(1.14) saturate(1.12) brightness(1.02)';
@@ -223,37 +230,25 @@ window.render=function(t){
  $('flash').style.opacity=fla;
 };
 if(SONG2){const R=window.render;
- $('wsil').src=`art/${CID}-cut.png`;
  const P=0.448, B0=0.39, LEAD=0.04;
- const WHITE=[9,19,30], BLACK=[13,33];          // beats where the person turns white / black (reference effect)
  window.render=raw=>{const tn=raw+LEAD;TN=tn;R(toOld(tn));
   const kk=Math.floor((tn-B0)/P), bt=B0+P*kk, db=tn-bt;
-  const act=(tn>=2.63&&tn<6.5)||(tn>=7.99&&tn<11.57)||(tn>=13.37&&tn<17.0), end=tn>=17.15;
-  // breakdown dip
-  if(tn>=6.5&&tn<7.99){const d=Math.min(1,(tn-6.5)/.3);$('grade').style.filter+=` brightness(${1-.25*d}) saturate(${1-.3*d})`}
-  // harder hit on every beat: punch zoom, RGB split, small flash; bigger on the first beat of each bar
-  const bar=kk%4===1, hit=act&&db<.18?Math.exp(-db*18):0, amp=bar?1.6:1;
-  $('grade').style.transform=`scale(${1+.07*hit*amp}) translateX(${(kk%2?1:-1)*14*hit*amp}px)`;
-  if(hit){const g=Math.min(1,.8*hit*amp);$('rgbR').style.opacity=g;$('rgbB').style.opacity=g;$('rgbR').style.transform=`translateX(${26*g}px)`;$('rgbB').style.transform=`translateX(${-26*g}px)`}
+  const act=(tn>=2.63&&tn<6.5)||(tn>=7.99&&tn<11.57)||(tn>=12.49&&tn<17.0);
+  // breakdown: the picture dims and loses colour while the song drops out
+  if(tn>=6.5&&tn<7.99){const d=Math.min(1,(tn-6.5)/.3)*(tn>=7.77?1-(tn-7.77)/.22:1);$('grade').style.filter+=` brightness(${1-.3*d}) saturate(${1-.45*d})`}
+  // hits: every beat, bigger on bar starts, and growing through the last bar before the stop
+  const bar=kk%4===1, grow=tn>=16.07&&tn<17?1+1.2*(tn-16.07)/.93:1;
+  const hit=act&&db<.18?Math.exp(-db*18):0, amp=(bar?1.6:1)*grow;
+  $('grade').style.transform=`scale(${1+.06*hit*amp}) translateX(${(kk%2?1:-1)*12*hit*amp}px)`;
+  if(hit){const g=Math.min(1,.7*hit*amp);$('rgbR').style.opacity=g;$('rgbB').style.opacity=g;$('rgbR').style.transform=`translateX(${24*g}px)`;$('rgbB').style.transform=`translateX(${-24*g}px)`}
   const f=$('flash');let fo=+f.style.opacity||0;
-  if(act&&db<.1&&!BLACK.includes(kk)&&!WHITE.includes(kk))fo=Math.max(fo,(bar?.55:.18)*(1-db/.1));
-  // white burst at the strobe and on the re-drop
-  for(const x of [7.99,11.59]){const d=tn-x;if(d>=0&&d<.15)fo=Math.max(fo,1-d/.15)}
+  if(act&&bar&&db<.1)fo=Math.max(fo,.45*(1-db/.1));
+  for(const x of [2.63,7.99,11.59]){const d=tn-x;if(d>=0&&d<.18)fo=Math.max(fo,1-d/.18)}
   f.style.opacity=fo;
-  // white / black silhouette for one beat
-  const w=$('wsil'), isW=WHITE.includes(kk), isB=BLACK.includes(kk);
-  w.style.display=(isW||isB)&&!end?'block':'none';
-  w.style.filter=isW?'brightness(0) invert(1)':'brightness(0)';
-  if(isB&&!end){$('grade').style.filter+=' brightness(1.45) contrast(1.15)'}
-  // small italic caption and a corner badge, like the reference
-  const c=$('cap2');c.style.display=end?'none':'block';c.textContent=tn<2.63?'Who is Prof. Parth?':'The believer who codes-';
-  c.style.opacity=tn<.4?tn/.4:1;
-  const bd=$('bdg'),low=tn>=9.35;bd.style.display=end||tn<.9?'none':'flex';
-  bd.style.left=low?'60px':'';bd.style.right=low?'':'60px';bd.style.top=low?'1640px':'380px';
-  const hot=act&&(kk%4===1||kk%4===3)&&db<.25;
-  $('bic').style.boxShadow=hot?'0 0 0 4px #e3222d,0 0 26px #f3c969':'0 0 0 3px #fff';
-  $('bic').style.filter=hot?'none':'grayscale(1) brightness(1.3)';
-  // end: the book pops white, then colour on the logo hit, flickers like the reference logo
-  if(end){const b=$('bk');const col=tn>=17.75&&!(tn>=20.1);b.style.filter=col?'none':'grayscale(1) brightness(1.7) contrast(.8)'}
+  // blackouts: half a beat of black before the drop, and the silence before the book lands
+  const dim=$('dim');
+  if(tn>=2.48&&tn<2.63)dim.style.opacity=1;
+  if(tn>=17.0&&tn<17.55)dim.style.opacity=1;
+  if(tn>=17.55){const b=$('bk');b.style.filter=tn<17.75?'brightness(2.2) grayscale(1)':'none'}
  }}
 </script></body></html>
